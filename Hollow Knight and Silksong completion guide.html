@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollow Knight 112% and Silksong completion guide</title>
+<meta name="claude:search" content="Interactive completion checklist for Hollow Knight (112%) and Hollow Knight: Silksong (107% with Sea of Sorrow). Every item that counts toward completion, with pictures, locations and how to get it; tap the circle to mark collected, tap a card to reveal its map location and enlarge the map, switch between a by-category view and a community route order, and track the live completion percentage. Each game has its own look: cold cavern blue and soul white for Hollow Knight, crimson and gold for Silksong.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+/* Hollow Knight: cold cavern blue-black, pale soul white, Trajan-like capitals */
+body[data-game=hk]{--bg:#0a0e14;--deep:#05080d;--band:#101722;--card:#131b27;--cardOn:#0c121b;--line:#26344a;--ink:#e9eef4;--mute:#97a6b8;--acc:#f4f7fb;--accInk:#0a0e14;--glow:#a9d9ff;--hdr:#15233a;--h1:Cinzel,Georgia,serif;--hf:Cinzel,Georgia,serif;--hw:700;--h2s:24px;
+ --pearl:#efe9da;--soul:#cfe8ff;--blue:#86b8ff;--org:#ff9b45;--vio:#b6a6ff;--red:#ff7a7a;--yel:#e8d18a;--grn:#8fd6a8;
+ background:radial-gradient(1100px 520px at 50% -8%,#1b2a40 0%,transparent 70%) no-repeat,var(--bg)}
+/* Silksong: Hornet's crimson, Pharloom gold, ornate serif */
+body[data-game=ss]{--bg:#140709;--deep:#0b0405;--band:#221012;--card:#2a1416;--cardOn:#190a0c;--line:#4c2328;--ink:#f5e9df;--mute:#c4a79c;--acc:#d9303b;--accInk:#fff4ec;--glow:#d9a54e;--hdr:#3d0f16;--h1:"Cinzel Decorative",Georgia,serif;--hf:"Cormorant Garamond",Georgia,serif;--hw:700;--h2s:28px;
+ --pearl:#f3e6dc;--soul:#ead3c4;--blue:#72b8e6;--org:#e8913f;--vio:#c890dc;--red:#ff4652;--yel:#e8c25a;--grn:#a3d27f;
+ background:radial-gradient(900px 520px at 85% -10%,#5c1520 0%,transparent 65%) no-repeat,repeating-linear-gradient(115deg,transparent 0 46px,rgba(217,165,78,.035) 46px 47px),var(--bg)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px;background:#0a0e14}
+body{margin:0;color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;transition:background-color .3s}
+h1,h2,h3{font-family:var(--hf);font-weight:var(--hw);line-height:1.05;margin:0}
+a{color:var(--glow)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:linear-gradient(180deg,var(--hdr) 0%,transparent 100%);padding-block:clamp(24px,4vw,48px) 8px}
+.games{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.games button{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--band);cursor:pointer;font-family:Cinzel,serif;font-weight:700;font-size:16px;color:var(--mute)}
+.games button[aria-pressed=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+header h1{font-family:var(--h1);font-size:clamp(30px,5vw,52px);letter-spacing:.01em}
+header p{color:var(--mute);margin:10px 0 0;max-width:68ch}
+.gauge{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.count{font-family:var(--h1);font-size:clamp(54px,10vw,100px);line-height:.9;font-weight:700}
+.count small{font-size:.36em;color:var(--mute)}
+.pct{color:var(--mute);font-size:15px;margin-top:6px}
+#sea{width:100%;height:160px;display:block;border-radius:12px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:20px}
+.cat{background:var(--band);border-radius:10px;padding:10px 12px;border:0;border-top:3px solid var(--c);text-align:left;cursor:pointer}
+.cat[aria-pressed=true]{background:var(--card);outline:1px solid var(--c)}
+.cat b{display:block;font-size:19px;font-family:var(--h1)}
+.cat span{color:var(--mute);font-size:13.5px;line-height:1.25;display:block}
+@media(max-width:560px){.gauge{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-game="hk">
+
+<header>
+ <div class="wrap">
+  <div class="games" role="group" aria-label="Game">
+   <button data-g="hk" aria-pressed="true">Hollow Knight · 112%</button>
+   <button data-g="ss" aria-pressed="false">Silksong · 107%</button>
+  </div>
+  <h1 id="title"></h1>
+  <p id="lede"></p>
+  <div class="gauge">
+   <div><div class="count"><span id="n">0</span><small id="max"> %</small></div><div class="pct" id="pct"></div></div>
+   <svg id="sea" role="img" aria-label="Completion progress gauge"></svg>
+  </div>
+  <div class="cats" id="cats"></div>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-block:12px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 200px;min-height:44px;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 18px}
+.seg{display:flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;cursor:pointer;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk);font-weight:700}
+select{min-height:44px;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;max-width:100%}
+.ghost{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:15px}
+.ghost.warn{border-color:var(--red);color:var(--red)}
+
+main{padding-block:16px 48px}
+.credit{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--band);border-left:3px solid var(--glow);color:var(--mute);font-size:15px;max-width:90ch}
+.credit b{color:var(--ink)}
+.grp{margin-top:30px}
+.grp h2{font-size:var(--h2s);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.grp h2 span{font-family:"Alegreya Sans",sans-serif;font-size:15px;color:var(--mute);font-weight:500}
+.grp h2 .st{font-family:var(--h1);font-size:14px;color:var(--accInk);background:var(--acc);padding:2px 10px;border-radius:999px;align-self:center}
+.act{margin:38px 0 -8px;font-family:var(--h1);font-size:clamp(22px,3vw,30px);color:var(--glow);display:flex;align-items:center;gap:14px}
+.act::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--glow),transparent)}
+.grp .note{color:var(--mute);font-size:15px;margin:6px 0 0;max-width:80ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:12px;align-items:stretch}
+.it{position:relative;display:grid}
+.fish{position:relative;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.fish:hover{border-color:var(--glow);box-shadow:0 0 22px -6px var(--glow)}
+.fish{grid-template-rows:auto 1fr auto}
+.fish>span{grid-row:2;display:flex;flex-direction:column;min-height:100%}
+.fish>.box{grid-row:2;align-self:start}
+.fi{grid-row:1;grid-column:1/-1;width:100%;height:120px;object-fit:contain;background:var(--deep);border-radius:8px}
+.fi.map{object-fit:contain}
+.fi.gone{display:none}
+.box{width:44px;height:44px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;background:none;padding:0;cursor:pointer;position:relative;z-index:1}
+.box:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+body[data-game=ss] .box{border-radius:50% 50% 46% 46%/58% 58% 42% 42%}
+.box svg{width:22px;height:22px;opacity:0}
+.fish h3{font-family:"Alegreya Sans",sans-serif;font-size:19px;font-weight:700;line-height:1.2;padding-right:44px}
+.fish .wh{margin:6px 0 0;color:var(--ink);font-size:14.5px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.area{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:2px 10px 2px 7px;border:1px solid color-mix(in srgb,var(--glow) 45%,transparent);border-radius:999px;background:color-mix(in srgb,var(--glow) 12%,transparent);color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;position:relative;z-index:1}
+.area svg{width:13px;height:13px;color:var(--glow);flex:none}
+.area:hover{background:color-mix(in srgb,var(--glow) 26%,transparent);border-color:var(--glow)}
+.area.on{background:var(--glow);color:var(--deep);border-color:var(--glow)}.area.on svg{color:var(--deep)}
+.wh .sub{color:var(--mute);font-weight:500;font-size:13.5px}
+.areabar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0;padding:12px 16px;border-radius:12px;background:var(--band);border-left:3px solid var(--glow)}
+.areabar b{font-family:var(--h1);font-size:20px}
+.areabar span{color:var(--mute)}
+.fish p{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.tag{font-size:13px;padding:1px 9px;border-radius:999px;border:1px solid var(--c);color:var(--c)}
+.tag.alt{border-style:dashed;border-color:var(--mute);color:var(--mute)}
+.no{position:absolute;top:20px;right:22px;z-index:1;background:color-mix(in srgb,var(--deep) 85%,transparent);padding:0 6px;border-radius:6px;font-size:13px;color:var(--mute)}
+.fish.got{background:var(--cardOn);border-color:transparent;box-shadow:none}
+.fish.got .fi{opacity:.4}
+.fish.got .box{background:var(--c)}
+.fish.got .box svg{opacity:1}
+.fish.got h3{text-decoration:line-through;text-decoration-color:var(--c);color:var(--mute)}
+.when{display:inline-flex;align-items:center;gap:5px;margin:6px 0 0!important;padding:2px 10px 2px 7px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)!important;font-size:13.5px!important;font-weight:700;width:fit-content}
+.when svg{width:13px;height:13px;flex:none}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+.mp{display:none;grid-row:3;grid-column:1/-1;margin:2px 0 0}
+.fish.open .mp{display:block;animation:drop .2s ease-out}
+.mp.gone{display:none!important}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mapbtn{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--deep);cursor:zoom-in}
+.mapbtn img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;transition:transform .25s}
+.mapbtn:hover img{transform:scale(1.04)}
+.mp figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+.fish.open{border-color:var(--glow);box-shadow:0 0 0 1px var(--glow),0 0 26px -8px var(--glow)}
+@media(min-width:601px){
+ .it{position:relative}
+ .fish.open{z-index:4;border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent;box-shadow:-1px 0 0 0 var(--glow),1px 0 0 0 var(--glow),0 -1px 0 0 var(--glow)}
+ .fish.open .mp{position:absolute;grid-row:auto;grid-column:auto;left:-1px;right:-1px;top:100%;margin:0;padding:4px 14px 14px;background:var(--card);border:1px solid var(--glow);border-top:0;border-radius:0 0 12px 12px;box-shadow:-1px 0 0 0 var(--glow),1px 0 0 0 var(--glow),0 1px 0 0 var(--glow),0 24px 40px -10px rgba(0,0,0,.75)}
+ .fish.open.got .mp{background:var(--cardOn)}
+}
+.fish.open .mapt{border-color:var(--glow);color:var(--glow)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.86);display:grid;place-items:center;padding:56px 16px 24px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:grid;gap:10px;justify-items:center;animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.lb img{max-width:min(94vw,1400px);max-height:80vh;border-radius:10px;box-shadow:0 20px 60px #000;background:var(--deep);min-width:120px;min-height:80px}
+.lb figcaption{color:#eee;font-family:var(--h1);font-size:18px;text-align:center}
+.lb.loading figcaption::after{content:" — loading…";color:#aaa;font-family:"Alegreya Sans",sans-serif;font-size:15px}
+.lbx{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #666;background:#111;color:#fff;font-size:20px;cursor:pointer}
+.info{background:var(--deep);padding-block:clamp(28px,4vw,56px)}
+.info h2{font-family:var(--h1);font-size:clamp(26px,3.4vw,36px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}
+.step{background:var(--band);border-radius:12px;padding:18px;border-left:4px solid var(--c)}
+.step b{font-family:var(--h1);font-size:28px;display:block;line-height:1}
+.step h3{font-family:"Alegreya Sans",sans-serif;font-size:18px;margin:8px 0 4px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.src{color:var(--mute);font-size:14px;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--acc);color:var(--accInk);border-radius:999px;padding:6px 8px 6px 18px;display:flex;gap:10px;align-items:center;transition:transform .2s;z-index:9;max-width:calc(100% - 32px)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.toast button{min-height:36px;border:0;border-radius:999px;background:var(--accInk);color:var(--acc);padding:0 14px;cursor:pointer;font-weight:700}
+</style>
+<nav class="bar" aria-label="Filters">
+ <div class="wrap">
+  <div class="seg" id="viewF" role="group" aria-label="View">
+   <button data-v="cat" aria-pressed="true">By category</button><button data-v="route">Route order</button>
+  </div>
+  <input id="q" type="search" placeholder="Search item, place or NPC" aria-label="Search item, place or NPC">
+  <div class="seg" id="stF" role="group" aria-label="Status">
+   <button data-v="all" aria-pressed="true">All</button><button data-v="todo">To get</button><button data-v="done">Got</button>
+  </div>
+  <select id="catF" aria-label="Category"></select>
+  <select id="areaF" aria-label="Area"></select>
+  <button class="ghost" id="reset">Reset</button>
+ </div>
+</nav>
+
+<main class="wrap" id="list" aria-live="polite"></main>
+
+<section class="info">
+ <div class="wrap">
+  <h2 id="infoH"></h2>
+  <div class="steps" id="steps"></div>
+  <p class="src">Item pictures, map shots and acquisition details come from the <a href="https://hollowknight.wiki/w/Completion_(Hollow_Knight)">Hollow Knight Wiki</a> (<a href="https://hollowknight.wiki/w/Completion_(Silksong)">Silksong completion page</a>); images load straight from the wiki's image server. Marks stay in this browser.</p>
+ </div>
+</section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Map"><button id="lbX" class="lbx" aria-label="Close map">✕</button><figure><img id="lbImg" alt="" referrerpolicy="no-referrer"><figcaption id="lbCap"></figcaption></figure></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+const C='https://cdn.wikimg.net/en/hkwiki/images/';
+const T=(p,f,w)=>'@thumb/'+p+'/'+f+'/'+(w||200)+'px-'+f;   // wiki thumbnail
+const img=s=>!s?'':/^https?:/.test(s)?s:C+s.slice(1);
+
+/* ---------- HOLLOW KNIGHT (112%) ---------- */
+// category: k, name, colour, w = % per item, or per = items per 1%, note
+const HKC=[
+ {k:'ch',n:'Charms',c:'var(--pearl)',w:1,note:'Every charm is 1%. Grimmchild or Carefree Melody counts, and Kingsoul or Void Heart counts — you only need one of each pair.'},
+ {k:'sp',n:'Spells',c:'var(--soul)',w:1},
+ {k:'eq',n:'Equipment',c:'var(--blue)',w:2,note:'Movement abilities are worth 2% each.'},
+ {k:'na',n:'Nail upgrades',c:'var(--org)',w:1,note:'All four are done at the Nailsmith in the City of Tears. Pale Ore (6 total): Ancient Basin, Hallownest\'s Crown in Crystal Peak, Nosk\'s lair, Grubfather (31 grubs), Seer (300 Essence), Trial of the Conqueror.'},
+ {k:'art',n:'Nail Arts',c:'var(--org)',w:1},
+ {k:'dn',n:'Dream Nail & Essence',c:'var(--vio)',w:1},
+ {k:'dr',n:'Dreamers',c:'var(--vio)',w:1},
+ {k:'bo',n:'Bosses',c:'var(--red)',w:1,note:'Only these 14 bosses add percentage.'},
+ {k:'wd',n:'Warrior Dreams',c:'var(--vio)',w:1,note:'Use the Dream Nail on each grave and win the fight.'},
+ {k:'co',n:'Colosseum of Fools',c:'var(--yel)',w:1,note:'Sign up with the Little Fool in Kingdom\'s Edge. Each trial unlocks the next.'},
+ {k:'ms',n:'Mask Shards',c:'var(--soul)',per:4,note:'16 shards; every 4 make a mask, and each full mask is 1%.'},
+ {k:'vf',n:'Vessel Fragments',c:'var(--soul)',per:3,note:'9 fragments; every 3 make a vessel, and each full vessel is 1%.'},
+ {k:'gr',n:'Grimm Troupe',c:'var(--red)',w:1,note:'Light the Nightmare Lantern in Howling Cliffs with the Dream Nail to bring the troupe to Dirtmouth.'},
+ {k:'lb',n:'Lifeblood',c:'var(--blue)',w:1},
+ {k:'gm',n:'Godmaster',c:'var(--yel)',w:1,note:'Pantheon of Hallownest (the fifth) gives no percentage.'}
+];
+const HK=[
+ // charms
+ ['ch','Wayward Compass','@7/7d/Wayward_Compass.png','Dirtmouth','Buy from Iselda for 220 Geo after meeting Cornifer.'],
+ ['ch','Gathering Swarm','@8/8a/Gathering_Swarm.png','Dirtmouth','Buy from Sly for 300 Geo.'],
+ ['ch','Stalwart Shell','@f/f2/Stalwart_Shell.png','Dirtmouth','Buy from Sly for 200 Geo.'],
+ ['ch','Soul Catcher','@c/ca/Soul_Catcher.png','Ancestral Mound','At the far end of the Ancestral Mound, past the Elder Baldur.'],
+ ['ch','Shaman Stone','@5/5e/Shaman_Stone.png','Forgotten Crossroads','Buy from Salubra for 220 Geo.'],
+ ['ch','Soul Eater','@6/6c/Soul_Eater.png','Resting Grounds','Desolate Dive through the grave under the Stag Station, then go east.'],
+ ['ch','Dashmaster','@7/70/Dashmaster.png','Fungal Wastes','Under a statue below Mantis Village, by the Waterways entrance.'],
+ ['ch','Sprintmaster','@e/e9/Sprintmaster.png','Dirtmouth','Buy from Sly for 400 Geo after giving him the Shopkeeper\'s Key.'],
+ ['ch','Grubsong','@7/78/Grubsong.png','Forgotten Crossroads','Grubfather\'s reward for rescuing 10 Grubs.'],
+ ['ch','Grubberfly\'s Elegy','@b/bd/Grubberfly%27s_Elegy.png','Forgotten Crossroads','Grubfather\'s reward for rescuing all 46 Grubs.'],
+ ['ch','Fragile Heart','@1/13/Fragile_Heart.png','Fungal Wastes','Buy from Leg Eater for 350 Geo (cheaper while wearing Defender\'s Crest).'],
+ ['ch','Fragile Greed','@b/b6/Fragile_Greed.png','Fungal Wastes','Buy from Leg Eater for 250 Geo.'],
+ ['ch','Fragile Strength','@7/7b/Fragile_Strength.png','Fungal Wastes','Buy from Leg Eater for 600 Geo.'],
+ ['ch','Spell Twister','@3/33/Spell_Twister.png','Soul Sanctum','Secret room at the top of the Sanctum, just before Soul Master.'],
+ ['ch','Steady Body','@f/f5/Steady_Body.png','Forgotten Crossroads','Buy from Salubra for 120 Geo.'],
+ ['ch','Heavy Blow','@f/f6/Heavy_Blow.png','Dirtmouth','Buy from Sly for 350 Geo after the Shopkeeper\'s Key.'],
+ ['ch','Quick Slash','@5/5f/Quick_Slash.png','Kingdom\'s Edge','Break the floor by Oro\'s training dummy; it sits on the Ancient Nailsmith\'s anvil.'],
+ ['ch','Longnail','@d/d1/Longnail.png','Forgotten Crossroads','Buy from Salubra for 300 Geo.'],
+ ['ch','Mark of Pride','@6/69/Mark_of_Pride.png','Mantis Village','In a room northeast of the arena after beating the Mantis Lords.'],
+ ['ch','Fury of the Fallen','@4/4f/Fury_of_the_Fallen.png','King\'s Pass','Past the spike pit in the starting cavern — dash or pogo across.'],
+ ['ch','Thorns of Agony','@8/8f/Thorns_of_Agony.png','Greenpath','End of the thorn maze with Charged Lumaflies. Needs Mothwing Cloak.'],
+ ['ch','Baldur Shell','@2/21/Baldur_Shell.png','Howling Cliffs','Drop into the pit in the southwest cliffs and beat the right-hand Elder Baldur.'],
+ ['ch','Flukenest','@7/79/Flukenest.png','Royal Waterways','Dropped by Flukemarm.'],
+ ['ch','Defender\'s Crest','@5/56/Defender%27s_Crest.png','Royal Waterways','Reward for defeating Dung Defender.'],
+ ['ch','Glowing Womb','@c/c6/Glowing_Womb.png','Forgotten Crossroads','Hidden ceiling passage right of the False Knight arena. Needs Crystal Heart.'],
+ ['ch','Quick Focus','@6/6a/Quick_Focus.png','Forgotten Crossroads','Buy from Salubra for 800 Geo.'],
+ ['ch','Deep Focus','@e/ea/Deep_Focus.png','Crystal Peak','Break the wall a Husk Miner is digging, below Cornifer. Needs Crystal Heart.'],
+ ['ch','Lifeblood Heart','@7/7c/Lifeblood_Heart.png','Forgotten Crossroads','Buy from Salubra for 250 Geo.'],
+ ['ch','Lifeblood Core','@8/81/Lifeblood_Core.png','The Abyss','Door on the Abyss\'s left wall; opens with 14+ Lifeblood masks (15 with Joni\'s Blessing).'],
+ ['ch','Joni\'s Blessing','@6/67/Joni%27s_Blessing.png','Howling Cliffs','On Blue Child Joni\'s body in Joni\'s Repose.'],
+ ['ch','Hiveblood','@e/eb/Hiveblood.png','The Hive','Below the Hive Knight\'s arena, after beating him.'],
+ ['ch','Spore Shroom','@7/78/Spore_Shroom.png','Fungal Wastes','By the acid pool near the Queen\'s Gardens and Deepnest entrances. Needs Mantis Claw.'],
+ ['ch','Sharp Shadow','@1/13/Sharp_Shadow.png','Deepnest','Behind a Shade Gate southeast of the Hot Spring. Needs Shade Cloak.'],
+ ['ch','Shape of Unn','@b/b4/Shape_of_Unn.png','Lake of Unn','From Unn beneath the lake, reached from Greenpath. Needs Isma\'s Tear.'],
+ ['ch','Nailmaster\'s Glory','@0/0f/Nailmaster%27s_Glory.png','Dirtmouth','Sly gives it once you know all three Nail Arts.'],
+ ['ch','Weaversong','@2/26/Weaversong.png','Weavers\' Den, Deepnest','In the upper part of the Weavers\' Den.'],
+ ['ch','Dream Wielder','@9/94/Dream_Wielder.png','Resting Grounds','Seer\'s reward for 500 Essence.'],
+ ['ch','Dreamshield','@4/47/Dreamshield.png','Resting Grounds','In a room below the Seer.'],
+ ['ch','Grimmchild / Carefree Melody','@6/6a/Grimmchild01.png','Dirtmouth','From Troupe Master Grimm once the troupe arrives. Carefree Melody (from Banishment) counts too.',['Content pack']],
+ ['ch','Kingsoul / Void Heart','@3/34/Kingsoul.png','Queen\'s Gardens + White Palace','Left half from the White Lady, right half at the end of the White Palace. Void Heart counts too.'],
+ // spells
+ ['sp','Vengeful Spirit','@2/2b/Vengeful_Spirit_Pickup.png','Ancestral Mound','Given by the Snail Shaman.'],
+ ['sp','Desolate Dive','@4/49/Desolate_Dive_Pickup.png','Soul Sanctum','Reward for defeating Soul Master.'],
+ ['sp','Howling Wraiths','@0/0d/Howling_Wraiths_Pickup.png','Overgrown Mound, Fog Canyon','Next to the Queen\'s Gardens entrance. Needs Mantis Claw.'],
+ ['sp','Shade Soul','@e/ef/Icon_HK_Shade_Soul.png','Soul Sanctum','Behind the Elegant Key door (key from Sly); beat the Soul Warrior.'],
+ ['sp','Descending Dark',T('5/51','Icon_HK_Descending_Dark_Art.png'),'Crystallised Mound, Crystal Peak','On a Snail Shaman\'s body. Lumafly Lantern recommended.'],
+ ['sp','Abyss Shriek',T('f/f6','Icon_HK_Abyss_Shriek_Art.png'),'The Abyss','Cast Howling Wraiths on the pedestal in the southwest room.'],
+ // equipment
+ ['eq','Mothwing Cloak',T('8/87','Icon_HK_Mothwing_Cloak_Art.png'),'Greenpath','Found after defeating Hornet.'],
+ ['eq','Mantis Claw',T('b/be','Icon_HK_Mantis_Claw_Art.png'),'Mantis Village','In Mantis Village. Mothwing Cloak recommended.'],
+ ['eq','Crystal Heart',T('7/7c','Icon_HK_Crystal_Heart_Art.png'),'Crystal Peak','Inside a mining golem past a platforming run. Needs Claw and Cloak.'],
+ ['eq','Monarch Wings','@9/9b/Icon_HK_Monarch_Wings.png','Ancient Basin','After defeating Broken Vessel. Needs Crystal Heart.'],
+ ['eq','Isma\'s Tear',T('f/f2','Icon_HK_Isma%27s_Tear_Art.png'),'Royal Waterways','Isma\'s Grove. Needs Crystal Heart and Dung Defender beaten.'],
+ ['eq','Shade Cloak',T('0/0f','Icon_HK_Shade_Cloak_Art.png'),'The Abyss','Light the lighthouse, then cross the void sea to the far east.'],
+ ['eq','King\'s Brand','@8/8f/Kings_Brand_inventory.png','Kingdom\'s Edge','End of the Cast-Off Shell after beating Hornet Sentinel.'],
+ // nail
+ ['na','Sharpened Nail','@6/65/Nail_1_Old_Nail.png','Nailsmith, City of Tears','250 Geo.'],
+ ['na','Channelled Nail','@e/eb/Pale_Ore.png','Nailsmith, City of Tears','800 Geo + 1 Pale Ore.'],
+ ['na','Coiled Nail','@e/eb/Pale_Ore.png','Nailsmith, City of Tears','2,000 Geo + 2 Pale Ore.'],
+ ['na','Pure Nail','@e/eb/Pale_Ore.png','Nailsmith, City of Tears','4,000 Geo + 3 Pale Ore.'],
+ // nail arts
+ ['art','Cyclone Slash',T('f/f3','Icon_HK_Cyclone_Slash_Art.png'),'Howling Cliffs','Taught by Nailmaster Mato.'],
+ ['art','Dash Slash',T('3/3a','Icon_HK_Dash_Slash_Art.png'),'Kingdom\'s Edge','Bought from Nailmaster Oro for 800 Geo.'],
+ ['art','Great Slash',T('a/a7','Icon_HK_Great_Slash_Art.png'),'Greenpath','Nailmaster Sheo. Needs Monarch Wings or Crystal Heart to reach.'],
+ // dream nail
+ ['dn','Dream Nail','@a/a2/Icon_HK_Dream_Nail.png','Resting Grounds','Inspect the Dreamers\' memorial to enter the dream.'],
+ ['dn','Awoken Dream Nail','@f/f6/Essence.png','Resting Grounds','Seer\'s reward for 1,800 Essence.'],
+ ['dn','Seer\'s final words','@e/ee/Seer.png','Resting Grounds','Bring the Seer 2,400 Essence.'],
+ // dreamers
+ ['dr','Monomon the Teacher',T('1/14','Monomon.png'),'Teacher\'s Archives, Fog Canyon','Defeat Uumuu, then Dream Nail her.'],
+ ['dr','Lurien the Watcher',T('1/13','Lurien_limbs.png'),'Watcher\'s Spire, City of Tears','Defeat the Watcher Knights, then Dream Nail him.'],
+ ['dr','Herrah the Beast',T('8/89','Herrah_Red_Memory.png'),'Beast\'s Den, Deepnest','Dream Nail her in the Beast\'s Den.'],
+ // bosses
+ ['bo','False Knight',T('9/98','B_False_Knight.png'),'Forgotten Crossroads','Centre of the Crossroads.'],
+ ['bo','Hornet Protector',T('8/89','B_Hornet.png'),'Greenpath','Fought in Greenpath; drops the Mothwing Cloak.'],
+ ['bo','Gruz Mother','@b/bc/Gruz_Mother_Awake.png','Forgotten Crossroads','Sleeping in the Crossroads until disturbed.'],
+ ['bo','Mantis Lords',T('d/d6','B_Mantis_Lords.png'),'Mantis Village','Pull the lever in the northeast of the village after getting Mantis Claw.'],
+ ['bo','Soul Master',T('7/72','B_Soul_Master.png'),'Soul Sanctum','Upper Soul Sanctum.'],
+ ['bo','Brooding Mawlek',T('4/42','B_Brooding_Mawlek2.png'),'Forgotten Crossroads','Room off the vertical shaft in the west Crossroads; Mantis Claw recommended.'],
+ ['bo','Dung Defender',T('0/0e','B_Dung_Defender.png'),'Royal Waterways','East Waterways.'],
+ ['bo','Broken Vessel',T('3/30','B_Broken_Vessel-2.png'),'Ancient Basin','Far west Basin; needs Crystal Heart.'],
+ ['bo','Watcher Knight',T('8/87','B_Watcher_Knight.png'),'Watcher\'s Spire','Near the top of the Spire.'],
+ ['bo','Uumuu',T('4/49','B_Uumuu.png'),'Teacher\'s Archives','Centre of the Archives.'],
+ ['bo','Nosk',T('a/a8','B_Nosk.png'),'Deepnest','Break walls west of the Hot Spring past a Grub; needs Wings or Crystal Heart.'],
+ ['bo','Traitor Lord',T('2/2c','B_Traitor_Lord.png'),'Queen\'s Gardens','Upper Gardens beyond a Shade Gate.'],
+ ['bo','Hornet Sentinel',T('8/89','B_Hornet.png'),'Kingdom\'s Edge','Guards the Cast-Off Shell.'],
+ ['bo','The Collector',T('d/d5','B_Collector.png'),'Tower of Love','Needs the Love Key from Queen\'s Gardens.'],
+ // warrior dreams
+ ['wd','Gorb',T('6/6c','B_Gorb.png'),'Howling Cliffs','Grave in the northeast cliffs.'],
+ ['wd','Elder Hu',T('2/27','Elder_Hu_without_Essence.png'),'Fungal Wastes','East Wastes, near Mantis Village and the City entrance.'],
+ ['wd','Marmu',T('e/e8','B_Marmu.png'),'Queen\'s Gardens','West of the Stag Station.'],
+ ['wd','No Eyes',T('3/3b','B_No_Eyes.png'),'Stone Sanctuary, Greenpath','Inside the dark Stone Sanctuary.'],
+ ['wd','Xero',T('e/ed','B_Xero.png'),'Resting Grounds','West Resting Grounds.'],
+ ['wd','Galien',T('9/96','B_Galien.png'),'Deepnest','West Deepnest.'],
+ ['wd','Markoth',T('6/6b','B_Markoth.png'),'Kingdom\'s Edge','Behind a Shade Gate; needs Shade Cloak.'],
+ // colosseum
+ ['co','Trial of the Warrior',T('b/b0','Trial_of_the_Warrior.png'),'Colosseum of Fools','First trial.'],
+ ['co','Trial of the Conqueror',T('0/05','Trial_of_the_Conqueror.png'),'Colosseum of Fools','Second trial; rewards a Pale Ore.'],
+ ['co','Trial of the Fool',T('c/ca','Trial_of_the_Fool.png'),'Colosseum of Fools','Hardest trial.'],
+ // grimm
+ ['gr','Troupe Master Grimm',T('5/5b','B_Grimm.png'),'Dirtmouth','Collect the first flames with Grimmchild, then fight him in the tent.',['Content pack']],
+ ['gr','Nightmare King Grimm or Banishment',T('0/09','B_Nightmare_King.png'),'Dirtmouth / Distant Village','Dream Nail the sleeping Grimm for NKG, or help Brumm banish the troupe. Either counts.',['Content pack']],
+ ['lb','Hive Knight',T('f/fd','Hive_Knight.png'),'The Hive','East part of the Hive.',['Content pack']],
+ // godmaster
+ ['gm','Godtuner',T('0/0d','Icon_HK_Godtuner_Art.png'),'Junk Pit, Royal Waterways','Free the Godseeker with a Simple Key.',['Content pack']],
+ ['gm','Pantheon of the Master',T('3/3e','Banner_Vengefly_King.png'),'Godhome','Clear the first pantheon.',['Content pack']],
+ ['gm','Pantheon of the Artist',T('f/fb','Banner_Xero.png'),'Godhome','Clear the second pantheon.',['Content pack']],
+ ['gm','Pantheon of the Sage',T('f/f2','Banner_Hive_Knight.png'),'Godhome','Clear the third pantheon.',['Content pack']],
+ ['gm','Pantheon of the Knight',T('4/45','Banner_Enraged_Guardian.png'),'Godhome','Clear the fourth pantheon.',['Content pack']],
+];
+const HKM=T('4/41','Mapshot_HK_Sly_02.png');
+[
+ [HKM,'Dirtmouth','Buy from Sly for 150 Geo.'],
+ [HKM,'Dirtmouth','Buy from Sly for 500 Geo.'],
+ [HKM,'Dirtmouth','Buy from Sly for 800 Geo (needs Shopkeeper\'s Key).'],
+ [HKM,'Dirtmouth','Buy from Sly for 1,500 Geo.'],
+ [T('c/c5','Mapshot_HK_Brooding_Mawlek_01.jpg'),'Forgotten Crossroads','Reward for defeating Brooding Mawlek, far west Crossroads.'],
+ [T('4/4b','Mapshot_HK_Mask_Shard_02.png'),'Forgotten Crossroads','Grubfather\'s reward for 5 Grubs.'],
+ [T('d/db','Mapshot_HK_Mask_Shard_03.png'),'Forgotten Crossroads','South of False Knight where the Goams are. Mantis Claw recommended.'],
+ [T('4/49','Mapshot_HK_Mask_Shard_04.png'),'Queen\'s Station','East side of the station. Needs Mantis Claw.'],
+ [T('d/d9','Mapshot_HK_Zote_02.png'),'Dirtmouth','In Bretta\'s house after rescuing her in Fungal Wastes.'],
+ [T('6/6c','Mapshot_HK_No_Eyes_01.png'),'Stone Sanctuary, Greenpath','Room northeast of No Eyes. Lumafly Lantern recommended.'],
+ [T('c/ce','Mapshot_HK_Mask_Shard_07.png'),'Royal Waterways','Northwest Waterways; swim west under the main path.'],
+ [T('a/a3','Mapshot_HK_Mask_Shard_08.png'),'Deepnest','Near the Mantis Lords entrance via Fungal Core. Needs Monarch Wings.'],
+ [T('9/9d','Mapshot_HK_Mask_Shard_09.png'),'Crystal Peak','Reward from the Enraged Guardian. Needs Monarch Wings.'],
+ [T('a/a1','Mapshot_HK_Mask_Shard_10.png'),'The Hive','Behind a wall a Hive Guardian must break for you.'],
+ [T('1/18','Mapshot_HK_Seer_01.png'),'Resting Grounds','Seer\'s reward for 1,500 Essence.'],
+ [T('7/76','Mapshot_HK_Grey_Mourner_01.png'),'Resting Grounds','Grey Mourner\'s reward for the Delicate Flower quest.'],
+].forEach((r,i)=>HK.push(['ms','Mask Shard '+(i+1),r[0],r[1],r[2]]));
+[
+ [HKM,'Dirtmouth','Buy from Sly for 550 Geo.'],
+ [HKM,'Dirtmouth','Buy from Sly for 900 Geo (needs Shopkeeper\'s Key).'],
+ [T('f/fb','Mapshot_HK_Vessel_Fragment_02.png',300),'Greenpath','Near the blocked Queen\'s Gardens entrance.'],
+ [T('0/0f','Mapshot_HK_Vessel_Fragment_03.png',300),'Forgotten Crossroads','Left of the lift; unlock the lift from the City of Tears.'],
+ [T('5/58','Mapshot_HK_Vessel_Fragment_04.png',300),'City of Tears','Above King\'s Station, near a lift.'],
+ [T('0/0a','Mapshot_HK_Vessel_Fragment_05.png',300),'Deepnest','Above the working tram.'],
+ [T('4/4d','Mapshot_HK_Vessel_Fragment_06.png',300),'Stag Nest','At the start of the Stag Nest; open every Stag Station.'],
+ [T('1/18','Mapshot_HK_Seer_01.png'),'Resting Grounds','Seer\'s reward for 700 Essence.'],
+ [T('c/cd','Mapshot_HK_Vessel_Fragment_08.png',300),'Ancient Basin','Drop into the fountain.'],
+].forEach((r,i)=>HK.push(['vf','Vessel Fragment '+(i+1),r[0],r[1],r[2]]));
+
+/* ---------- SILKSONG (100% + 7% Sea of Sorrow) ---------- */
+const SSC=[
+ {k:'red',n:'Red Tools',c:'var(--red)',w:1},
+ {k:'blu',n:'Blue Tools',c:'var(--blue)',w:1},
+ {k:'yel',n:'Yellow Tools',c:'var(--yel)',w:1},
+ {k:'sk',n:'Silk Skills',c:'var(--pearl)',w:1},
+ {k:'cr',n:'Crests',c:'var(--vio)',w:1,note:'Hunter Crest (starting) does not count. The Cursed Crest has to be turned into the Witch Crest.'},
+ {k:'ab',n:'Abilities',c:'var(--soul)',w:1,note:'Drifter\'s Cloak and Faydown Cloak are not on the completion list.'},
+ {k:'up',n:'Tool Pouch & Crafting Kit',c:'var(--org)',w:1},
+ {k:'sh',n:'Silk Hearts',c:'var(--red)',w:1},
+ {k:'ms',n:'Mask Shards',c:'var(--soul)',per:4,note:'20 shards; every 4 make a mask, and each full mask is 1%.'},
+ {k:'sf',n:'Spool Fragments',c:'var(--soul)',per:2,note:'18 fragments; every 2 make a spool upgrade, and each upgrade is 1%.'},
+ {k:'ne',n:'Needle upgrades',c:'var(--org)',w:1,note:'Pale Oil sources: northeast Choral Chambers (via Whispering Vaults, Cling Grip), Loyal Mergwin\'s Great Taste of Pharloom wish, and the Flea Caravan\'s Ecstasy of the End wish (Act 3).'},
+ {k:'it',n:'Everbloom',c:'var(--grn)',w:1},
+ {k:'sea',n:'Sea of Sorrow',c:'var(--blue)',w:1,note:'Free expansion content: these 7 push the maximum from 100% to 107%, which also lets you reach 100% without Act 3.'}
+];
+const A3=['Act 3'];
+const SS=[
+ ['red','Straight Pin','@0/03/Straight_Pin.png','The Marrow','Inside Grindle\'s cell.'],
+ ['red','Threefold Pin','@b/b1/Threefold_Pin.png','Greymoor','Hidden cave above Craw Lake, on the eastern edge.'],
+ ['red','Sting Shard','@6/69/Sting_Shard.png','Deep Docks','Buy from Forge Daughter for 140 Rosaries.'],
+ ['red','Tacks','@e/ef/Tacks.png','Sinner\'s Road','Crull and Benjin\'s reward for the Roach Guts wish (Act 3: by their bodies).'],
+ ['red','Longpin','@c/cb/Longpin.png','Shellwood','In a bell behind a Wood Wasp nest, above the way to Bellhart.'],
+ ['red','Curveclaw / Curvesickle','@2/20/Curveclaw.png','Hunter\'s March','Buy from Mottled Skarr for 140. Giving it to the Unnamed Skarr loses the 1% until you reclaim it as Curvesickle.'],
+ ['red','Throwing Ring','@2/2b/Throwing_Ring.png','Bilewater','Shakra\'s reward for the Trail\'s End wish.'],
+ ['red','Pimpillo','@b/b0/Pimpillo.png','Greymoor','Craft it at the bench above Yarnaby\'s home.'],
+ ['red','Conchcutter','@0/0f/Conchcutter.png','Sands of Karak','Coral Tower, after defeating the Raging Conchfly.'],
+ ['red','Silkshot','@b/b3/Silkshot.png','Mount Fay','Find the Ruined Tool and have one of three craftspeople repair it.'],
+ ['red','Delver\'s Drill','@8/85/Delver%27s_Drill.png','Underworks','On a table in the southwest.'],
+ ['red','Cogwork Wheel','@8/8e/Cogwork_Wheel.png','Underworks','Buy from the Twelfth Architect for 360.'],
+ ['red','Cogfly','@b/ba/Cogfly.png','High Halls','Craft at the High Halls crafting bench.'],
+ ['red','Rosary Cannon','@0/0d/Rosary_Cannon.png','High Halls','Rosary Bank (Simple Key): break the mechanism below the stringing machine.'],
+ ['red','Voltvessels','@7/75/Voltvessels.png','Memorium','Behind a breakable wall in the northeast, guarded by two Memoria.'],
+ ['red','Flintslate','@3/37/Flintslate.png','Deep Docks','West of the lowest Far Fields entrance, atop the hanging-platform room.'],
+ ['red','Flea Brew','@5/5a/Flea_Brew_Reserve.png','Greymoor','From Grishkin once 5 Fleas are found and the caravan moves to Greymoor.'],
+ ['red','Plasmium Phial','@8/82/Plasmium_Phial.png','Wormways','Alchemist Zylotol\'s reward for the Alchemist\'s Assistant wish.'],
+ ['blu','Druid\'s Eye','@1/13/Druid%27s_Eye.png','Mosshome','Moss Druid\'s Berry Picking wish (3 Mossberries).'],
+ ['blu','Magma Bell','@6/64/Magma_Bell_Effect.png','Deep Docks','Buy from Forge Daughter for 110.'],
+ ['blu','Warding Bell',T('8/8f','Mapshot_SS_Warding_Bell.png'),'Far Fields','On a dead Smelt Shoveller by the lower Deep Docks entrance.'],
+ ['blu','Pollip Pouch','@8/82/Pollip_Pouch.png','Shellwood','Greyroot\'s reward for the Rite of the Pollip wish.'],
+ ['blu','Fractured Mask','@5/51/Fractured_Mask.png','Hunter\'s March','Buy from Mottled Skarr for 260, or take it from his body.'],
+ ['blu','Multibinder','@1/19/Multibinder.png','Bellhart','Buy from Frey for 880 after My Missing Courier.'],
+ ['blu','Weavelight','@5/5f/Weavelight.png','Weavenest Atla','After defeating the Moss Mothers.'],
+ ['blu','Sawtooth Circlet','@4/45/Sawtooth_Circlet.png','Underworks','Buy from the Twelfth Architect for 230 (needs a cloak).'],
+ ['blu','Injector Band','@d/dd/Injector_Band.png','Whiteward','Lower east Whiteward, above the Mortician passage.'],
+ ['blu','Spool Extender',T('3/3c','Mapshot_SS_Jubilana_01.png'),'Songclave','Buy from Jubilana for 720 after The Wandering Merchant.'],
+ ['blu','Reserve Bind','@1/13/Reserve_Bind.png','High Halls','From the Second Sentinel after the Final Audience wish.'],
+ ['blu','Claw Mirror','@7/75/Claw_Mirrors.png','The Stage','Dropped by Trobbio (Tormented Trobbio upgrades it).'],
+ ['blu','Memory Crystal','@6/6b/Memory_Crystal.png','Mount Fay','End of the icy tunnel behind a wall right of the lower bench.'],
+ ['blu','Snitch Pick','@e/eb/Snitch_Pick.png','Blasted Steps','Buy from Grindle for 740 after Clawline.'],
+ ['blu','Volt Filament','@c/c4/Volt_Filament.png','Voltnest','After defeating Voltvyrm.'],
+ ['blu','Quick Sling',T('7/7a','Mapshot_SS_Quick_Sling.png'),'Bilewater','Hidden room above a breakable ceiling.'],
+ ['blu','Wreath of Purity','@c/c2/Wreath_of_Purity.png','Putrified Ducts','On a corpse below-right of the Bellway station.'],
+ ['blu','Longclaw',T('9/93','Mapshot_SS_Huntress_01.png'),'Putrified Ducts','Huntress\'s Broodfeast wish (Act 2) or Runt\'s Runtfeast wish (Act 3).'],
+ ['blu','Wispfire Lantern','@8/80/Wispfire_Lantern.png','Wisp Thicket','After defeating Father of the Flame.'],
+ ['blu','Egg of Flealia','@a/a4/Egg_of_Flealia.png','Flea Caravan','From Fleamaster Mooshka after finding every lost Flea.'],
+ ['blu','Pin Badge','@5/50/Pin_Badge.png','Mount Fay','Pinstress\'s reward for the Fatal Resolve wish.',A3],
+ ['yel','Compass','@9/92/Compass.png','Shakra (travelling)','Buy from Shakra for 70.'],
+ ['yel','Shard Pendant','@f/f2/Shard_Pendant.png','The Marrow','Side room off the room below the Bellshrine.'],
+ ['yel','Magnetite Brooch',T('e/e7','Mapshot_SS_Pebb_01.png'),'Bone Bottom','Buy from Pebb for 120 (Act 3: Grindle, 220).'],
+ ['yel','Weighted Belt','@e/ee/Weighted_Belt.png','Pilgrim\'s Rest','Buy from Mort for 160 (Act 3: by his body west of the Far Fields Bellway).'],
+ ['yel','Barbed Bracelet','@5/5e/Barbed_Bracelet.png','Sinner\'s Road','Bottom of a pit at the east end of the passage from Greymoor.'],
+ ['yel','Dead Bug\'s Purse','@f/fc/Dead_Bug%27s_Purse.png','Wormways','On a corpse in the northeast (Shell Satchel in Steel Soul).'],
+ ['yel','Magnetite Dice','@3/3a/Magnetite_Dice.png','Blasted Steps','Win a game against Lumble the Lucky, or take it from his body later.'],
+ ['yel','Scuttlebrace','@0/05/Scuttlebrace.png','Underworks','Buy from the Twelfth Architect for 140.'],
+ ['yel','Ascendant\'s Grip','@2/25/Ascendant%27s_Grip.png','Songclave','Buy from Jubilana for 350.'],
+ ['yel','Spider Strings','@b/bf/Spider_Strings.png','Songclave','Buy from Jubilana for 320 after The Lost Merchant.'],
+ ['yel','Silkspeed Anklets','@b/b3/Silkspeed_Anklets.png','Far Fields','Weavenest Cindril: Swift Step across every pressure plate.'],
+ ['yel','Thief\'s Mark','@4/48/Thief%27s_Mark.png','Blasted Steps','Buy from Grindle for 350.'],
+ ['sk','Silkspear','@a/a4/Icon_SS_Silkspear.png','Mosshome, Bone Bottom','Weaver Burial Spire in Mosshome.'],
+ ['sk','Thread Storm',T('0/0b','Icon_SS_Thread_Storm_Art.png'),'Craw Lake, Greymoor','Beat the Craw gauntlet, hit the lever and ride the balloons up.'],
+ ['sk','Cross Stitch',T('7/72','Icon_SS_Cross_Stitch_Art.png'),'Exhaust Organ, Bilewater','Defeat Phantom.'],
+ ['sk','Sharpdart',T('f/f8','Icon_SS_Sharpdart_Art.png'),'Weavenest Karn, Wormways','Behind a Needolin door; Clawline recommended.'],
+ ['sk','Rune Rage',T('6/62','Icon_SS_Rune_Rage_Art.png'),'The Slab','Defeat First Sinner (Key of Apostate + Key of Heretic).'],
+ ['sk','Pale Nails',T('d/da','Icon_SS_Pale_Nails_Art.png'),'The Cradle','Bind Grand Mother Silk\'s severed arm using Silk Soar.',A3],
+ ['cr','Reaper Crest',T('0/0c','Reaper_Crest_Inventory.png'),'Chapel of the Reaper, Greymoor','Above the Moorwing arena; platforming and an enemy fight.'],
+ ['cr','Wanderer Crest',T('5/5e','Wanderer_Crest_Inventory.png'),'Chapel of the Wanderer, Bonegrave','Inside the chapel.'],
+ ['cr','Beast Crest',T('b/b9','Beast_Crest_Inventory.png'),'Chapel of the Beast, Hunter\'s March','Defeat the Savage Beastfly. Needs Drifter\'s Cloak.'],
+ ['cr','Witch Crest',T('d/d0','Witch_Crest_Inventory.png'),'Bilewater / Shellwood','Rite of Rebirth gives the Cursed Crest; Infestation Operation turns it into the Witch Crest.'],
+ ['cr','Architect Crest',T('d/d4','Architect_Crest_Inventory.png'),'Chapel of the Architect, Underworks','Architect\'s Key from the Twelfth Architect (110) once you own 25 Tools.'],
+ ['cr','Shaman Crest',T('d/d8','Shaman_Crest_Inventory.png'),'Ruined Chapel, Moss Grotto','Silk Soar up from the council room, before the Flickering Flame tablet.',A3],
+ ['ab','Needolin',T('c/c0','Icon_SS_Needolin_Art.png'),'Bellhart','Defeat Widow and bind her power.'],
+ ['ab','Swift Step',T('f/f2','Icon_SS_Swift_Step_Art.png'),'Deep Docks','Weaver Burial Spire in the far north of the Docks.'],
+ ['ab','Cling Grip',T('3/3b','Icon_SS_Cling_Grip_Art.png'),'Shellwood','Spire past a platforming run, after Sister Splinter.'],
+ ['ab','Clawline',T('6/6f','Icon_SS_Clawline_Art.png'),'The Cauldron, Underworks','Spire past the lava course in the central Cauldron.'],
+ ['ab','Silk Soar',T('e/e8','Icon_SS_Silk_Soar_Art.png'),'Weavenest Absolom, the Abyss','Behind a Needolin door on your first visit to the Abyss.',A3],
+ ['ab','Sylphsong',T('0/00','Icon_SS_Sylphsong_Art.png'),'Weavenest Atla','Unlock 32 total Crest slots, then let Eva bind to you.'],
+ ['ab','Needle Strike',T('8/8e','Icon_SS_Needle_Strike_Art.png'),'Blasted Steps','Train with the Pinstress.'],
+ ['up','Tool Pouch 1','@3/3c/Tool_Pouch_Upgrade.png','Pilgrim\'s Rest','Buy from Mort for 220 (Act 3: Grindle, 220).'],
+ ['up','Tool Pouch 2','@3/3c/Tool_Pouch_Upgrade.png','The Marrow','Loddie\'s first challenge (after SAVE: The Threadspun Town); Act 3: on his table.'],
+ ['up','Tool Pouch 3','@3/3c/Tool_Pouch_Upgrade.png','Halfway Home','Nuu\'s reward for the Bugs of Pharloom wish.'],
+ ['up','Tool Pouch 4','@3/3c/Tool_Pouch_Upgrade.png','Fleatopia','Fleamaster Mooshka after 22 Fleas and a visit to Pale Lake.'],
+ ['up','Crafting Kit 1','@6/6c/Crafting_Kit_Upgrade.png','Deep Docks','Buy from Forge Daughter for 180.'],
+ ['up','Crafting Kit 2','@6/6c/Crafting_Kit_Upgrade.png','Halfway Home','Creige\'s reward for the Crawbug Clearing wish.'],
+ ['up','Crafting Kit 3','@6/6c/Crafting_Kit_Upgrade.png','Underworks','Buy from the Twelfth Architect for 450 (needs Clawline).'],
+ ['up','Crafting Kit 4','@6/6c/Crafting_Kit_Upgrade.png','Blasted Steps','Buy from Grindle for 700 (needs Faydown Cloak).'],
+ ['sh','Silk Heart 1',T('2/2b','Icon_SS_Silk_Heart_Art.png'),'The Marrow','Defeat Bell Beast.'],
+ ['sh','Silk Heart 2',T('2/2b','Icon_SS_Silk_Heart_Art.png'),'Whiteward','Defeat The Unravelled.'],
+ ['sh','Silk Heart 3',T('2/2b','Icon_SS_Silk_Heart_Art.png'),'The Cradle','Defeat Lace at the Cradle.'],
+ ['ne','Sharpened Needle','@9/9f/Needle_1_Needle.png','Bellhart','Defeat Widow.'],
+ ['ne','Shining Needle','@1/11/Pale_Oil_Pickup.png','Needle upgrade','1 Pale Oil.'],
+ ['ne','Hivesteel Needle','@1/11/Pale_Oil_Pickup.png','Needle upgrade','1 Pale Oil + 450 Rosaries.'],
+ ['ne','Pale Steel Needle','@1/11/Pale_Oil_Pickup.png','Needle upgrade','1 Pale Oil + 680 Rosaries.',A3],
+ ['it','Everbloom',T('f/fd','Icon_SS_Everbloom_Art.png'),'The Red Memory','Given by the White Lady at the end of the Red Memory.',A3],
+ ['sea','Saltpillo','@7/7f/Saltpillo.png','Scourer\'s Fort','Acquired in Scourer\'s Fort.'],
+ ['sea','Linecaster','@e/e4/Linecaster.png','Saltbreak Manor','From Saltservant Scratch during the Reeler\'s Rite wish.'],
+ ['sea','Salt Satchel','@5/5d/Salt_Satchel.png','Pharloom Bay','Reward for the Retrieve Squib Jigs wish.'],
+ ['sea','Deep Pearl','@c/c4/Deep_Pearl.png','Drowned Depths','Defeat the secret boss Plasmidia.'],
+ ['sea','Trextant','@8/85/Trextant.png','Pharloom Bay','Buy from Squill for 350.'],
+ ['sea','Seafarer Crest',T('4/45','Seafarer_Crest_Inventory.png'),'Scourer\'s Fort','Bind the corpse at the top of the fort.'],
+ ['sea','Evolved Seafarer Crest','@5/5a/Seafarer_Crest_Inventory_2.png','Hatchery Rock','Defeat Captain Blueblood and bind him.'],
+];
+const SM=(f,w)=>T(f.slice(0,4),f.slice(5),w||300);
+[
+ ['e/e7/Mapshot_SS_Pebb_01.png','Bone Bottom','Buy from Pebb for 300 (Act 3: Grindle, 320).',1],
+ ['a/a8/Mapshot_SS_Mask_Shard_02.png','Wormways','Lower Wormways via Mosshome; breakable wall by the Simple Key door.',1],
+ ['e/e2/Mapshot_SS_Mask_Shard_03.png','The Marrow','Passage between the Marrow and Deep Docks. Cling Grip recommended.',1],
+ ['7/71/Mapshot_SS_Mask_Shard_04.png','Far Fields','Above the Seamstress\'s home. Needs Drifter\'s Cloak.',1],
+ ['f/f1/Mapshot_SS_Mask_Shard_05.png','Shellwood','Centre of Shellwood, end of a platforming challenge behind a wall.',1],
+ ['c/c2/Mapshot_SS_Mask_Shard_06.png','Weavenest Atla','East Weavenest Atla behind a breakable wall. Needs Needolin.',1],
+ ['3/3c/Mapshot_SS_Jubilana_01.png','Songclave','Buy from Jubilana for 750 after The Wandering Merchant.',2],
+ ['d/d6/Mapshot_SS_Mask_Shard_08.png','Cogwork Core','West Core past a gauntlet, after the Cogwork Dancers.',2],
+ ['7/79/Mapshot_SS_Mask_Shard_09.png','Whispering Vaults','Behind the moving-box puzzle in the centre.',2],
+ ['3/3b/Mapshot_SS_Bellhart_Wishwall.png','Wish reward','Savage Beastfly wish (Fourth Chorus + Savage Beastfly beaten).',2],
+ ['5/57/Mapshot_SS_Mask_Shard_11.png','Far Fields','Skull Cave in the east. Needs Clawline and Drifter\'s Cloak.',2],
+ ['2/24/Mapshot_SS_Mask_Shard_12.png','Mount Fay','Southwest, west of the bench. Needs Faydown Cloak.',2],
+ ['d/d4/Mapshot_SS_Mask_Shard_13.png','The Slab','Northeast Slab. Key of Apostate + Faydown Cloak.',2],
+ ['4/46/Mapshot_SS_Mask_Shard_14.png','Bilewater','East Bilewater, end of a Slubberlug hallway.',2],
+ ['e/e9/Mapshot_SS_Mask_Shard_15.png','Wisp Thicket','East Wisp Thicket. Needs Faydown Cloak.',2],
+ ['a/a2/Mapshot_SS_Mask_Shard_16.png','Blasted Steps','West Blasted Steps. Clawline + Faydown Cloak.',2],
+ ['5/5a/Mapshot_SS_Mask_Shard_17.png','Brightvein, Mount Fay','Needs Silk Soar.',3],
+ ['d/d8/Mapshot_SS_Sprintmaster_Swift_01.png','Far Fields','Complete the Fastest in Pharloom wish.',3],
+ ['3/3b/Mapshot_SS_Bellhart_Wishwall.png','Wish reward','Dark Hearts wish (after SEEK: Awaiting the End).',3],
+ [null,'Wish reward','The Hidden Hunter wish (meet Skarrsinger Karmelita in Far Fields).',3],
+].forEach((r,i)=>SS.push(['ms','Mask Shard '+(i+1),r[0]?SM(r[0]):'@9/9b/Mask_Shard_%28Silksong%29.png',r[1],r[2],['Act '+r[3]]]));
+[
+ ['e/eb/Mapshot_SS_Spool_Fragment_01.png','Bone Bottom','Behind a breakable wall in the mossy area above Bone Bottom.',1],
+ ['7/79/Mapshot_SS_Spool_Fragment_02.png','Deep Docks','Central Docks: burning-floor room; flip the lever, then climb back.',1],
+ ['b/b7/Mapshot_SS_Spool_Fragment_03.png','Greymoor','Above Shakra\'s bench; pull the balloon lever and pogo up. Needs Cling Grip.',1],
+ ['f/fa/Mapshot_SS_Frey_01.png','Bellhart','Buy from Frey for 270 after My Missing Courier.',1],
+ ['4/49/Mapshot_SS_Spool_Fragment_04.png','Weavenest Atla','Passage past two Marrowmaws in the lower area. Needs Needolin.',1],
+ ['e/ef/Mapshot_SS_Spool_Fragment_05.png','The Slab','Two rooms north of the Bellway, over the cages and through the traps. Needs Cling Grip.',1],
+ ['c/c6/Mapshot_SS_Spool_Fragment_06.png','Grand Gate','Top of the Grand Gate; tip the scales from below.',2],
+ ['8/85/Mapshot_SS_Spool_Fragment_07.png','Underworks','South of the Ventrica Station, then west through a gauntlet.',2],
+ ['8/84/Mapshot_SS_Flea_Caravan_03.png','Flea Caravan','Fleamaster Mooshka at the Grand Gate (12 Fleas + Last Judge).',2],
+ ['6/68/Mapshot_SS_Spool_Fragment_08.png','Whiteward','Under the lift: call it up, dodge it and drop past its stop. Needs White Key.',2],
+ ['b/b9/Mapshot_SS_Spool_Fragment_09.png','Cogwork Core','Southeast lower Core past a Cogwork Clapper.',2],
+ ['5/52/Mapshot_SS_Spool_Fragment_10.png','Underworks','East of the Cauldron, down a shaft; break the left wall of the burning room.',2],
+ ['7/7a/Mapshot_SS_Sherma_08.png','Whiteward','Sherma\'s reward for the Balm for the Wounded wish.',2],
+ ['3/3c/Mapshot_SS_Jubilana_01.png','Songclave','Buy from Jubilana for 500 after The Lost Merchant.',2],
+ ['a/a6/Mapshot_SS_Spool_Fragment_11.png','Deep Docks','Southeast locked gate, Clawline across, spike-and-lava course. Needs Clawline + Cling Grip.',2],
+ ['8/8d/Mapshot_SS_Spool_Fragment_12.png','High Halls','Top of the left vertical room. Faydown Cloak + Clawline.',2],
+ ['e/e2/Mapshot_SS_Spool_Fragment_13.png','Memorium','West from the fourth floor, around the spikes. Faydown Cloak + Clawline.',2],
+ ['5/5c/Mapshot_SS_Grindle_01.png','Blasted Steps','Buy from Grindle for 680. Faydown Cloak + Cling Grip.',2],
+].forEach((r,i)=>SS.push(['sf','Spool Fragment '+(i+1),SM(r[0]),r[1],r[2],['Act '+r[3]]]));
+
+/* ---------- ROUTES ---------- */
+// Hollow Knight: stage order follows the community 112% route (wataniyob, Mister UPS Man, Wanderer042).
+const HKR={
+ credit:'Stages follow the order of the community <b>112% Completion Guide &amp; Route</b> by wataniyob, Mister UPS Man and Wanderer042 (Steam). Mask shards and vessel fragments are slotted into the stage where the route picks them up.',
+ url:'https://steamcommunity.com/sharedfiles/filedetails?id=936948247',
+ stages:[
+ [1,'','King\'s Pass','Drop into the spike pit on the way down to Dirtmouth.'],
+ [2,'','Forgotten Crossroads','First bosses, your first spell, and Iselda\'s compass once you\'ve met Cornifer.'],
+ [3,'','Greenpath','Beat Hornet for the dash; the thorn maze needs it.'],
+ [5,'','Fungal Wastes','Mantis Claw opens most of the map.'],
+ [6,'','City of Tears','First trip to the Nailsmith.'],
+ [7,'','Forgotten Crossroads','Wall-jump back for Sly, Grubfather, the Goam shard and Brooding Mawlek.'],
+ [8,'','Soul Sanctum','Spell Twister on the way up, then Soul Master for Desolate Dive.'],
+ [10,'','Crystal Peak','Dive opens the Peak; leave with Crystal Heart.'],
+ [11,'','Resting Grounds','Dream Nail from the Dreamers\' memorial.'],
+ [13,'','Royal Waterways','Dung Defender, then Isma\'s Tear.'],
+ [15,'','Fungal Wastes & Mantis Village','Mantis Lords and the Queen\'s Station shard.'],
+ [16,'','Deepnest','Nosk guards a Pale Ore.'],
+ [17,'','Ancient Basin','Broken Vessel, then Monarch Wings.'],
+ [18,'','Shopping & upgrades','Spend Geo: Sly\'s next shard, Channelled Nail, Shade Soul.'],
+ [19,'','The Hive','Hive Knight and the Hive Guardian shard.'],
+ [20,'','Kingdom\'s Edge','Oro\'s Dash Slash and the Ancient Nailsmith\'s Quick Slash.'],
+ [21,'','Greenpath & Lake of Unn','Sheo, Shape of Unn and Baldur Shell.'],
+ [22,'','Howling Cliffs','Joni\'s Repose and Mato.'],
+ [23,'','Dirtmouth','Light the Nightmare Lantern for Grimmchild; Sly gives Nailmaster\'s Glory.'],
+ [24,'','City of Tears','Coiled Nail.'],
+ [25,'','Crossroads & Dirtmouth shopping','Big spending trip: Salubra, Sly with the Shopkeeper\'s Key, Leg Eater, Bretta\'s shard.'],
+ [26,'','Fog Canyon','Uumuu, then Monomon; Howling Wraiths nearby.'],
+ [27,'','Greenpath','Stone Sanctuary: No Eyes and a shard.'],
+ [28,'','City of Tears','King\'s Station vessel fragment.'],
+ [29,'','Kingdom\'s Edge','First two Colosseum trials, Hornet Sentinel and King\'s Brand.'],
+ [30,'','Royal Waterways','Flukemarm.'],
+ [31,'','Ancient Basin & the Abyss','Abyss Shriek, Lifeblood Core and Shade Cloak.'],
+ [32,'','Deepnest','Shade-gate charm and the tram fragment.'],
+ [33,'','Crystal Peak','Enraged Guardian, Hallownest\'s Crown and Descending Dark.'],
+ [34,'','Resting Grounds','Xero, Dream Wielder, Soul Eater.'],
+ [35,'','City of Tears','Pure Nail; Watcher Knights, then Lurien.'],
+ [36,'','Queen\'s Gardens','Marmu and the Traitor Lord.'],
+ [37,'','Fungal Wastes','Elder Hu and the Deepnest-side shard.'],
+ [38,'','Deepnest','Galien, Weavers\' Den and Herrah.'],
+ [39,'','Howling Cliffs','Gorb.'],
+ [40,'','Kingdom\'s Edge & Stag Nest','The Collector, Markoth, last grubs and the Stag Nest.'],
+ [41,'','Resting Grounds','Seer\'s fragment and shard, Grey Mourner\'s flower.'],
+ [42,'','Forgotten Crossroads','Glowing Womb and the Awoken Dream Nail.'],
+ [43,'','Ancient Basin & White Palace','Basin fountain, then the White Palace for Kingsoul.'],
+ [44,'','Grimm Troupe','Finish the ritual: Grimm, then Nightmare King or Banishment.'],
+ [45,'','Endgame','Trial of the Fool, Godhome pantheons, the Seer\'s last words.']
+ ],
+ map:{"Fury of the Fallen":1,"False Knight":2,"Gruz Mother":2,"Soul Catcher":2,"Vengeful Spirit":2,"Wayward Compass":2,
+ "Hornet Protector":3,"Mothwing Cloak":3,"Thorns of Agony":3,"Mantis Claw":5,"Sharpened Nail":6,
+ "Mask Shard 1":7,"Mask Shard 5":7,"Mask Shard 6":7,"Mask Shard 7":7,"Gathering Swarm":7,"Grubsong":7,"Brooding Mawlek":7,
+ "Spell Twister":8,"Soul Master":8,"Desolate Dive":8,"Deep Focus":10,"Crystal Heart":10,"Dream Nail":11,"Dreamshield":11,
+ "Dashmaster":13,"Mask Shard 11":13,"Dung Defender":13,"Defender's Crest":13,"Isma's Tear":13,
+ "Mask Shard 8":15,"Spore Shroom":15,"Mantis Lords":15,"Mark of Pride":15,"Nosk":16,"Broken Vessel":17,"Monarch Wings":17,
+ "Mask Shard 2":18,"Channelled Nail":18,"Shade Soul":18,"Mask Shard 14":19,"Hive Knight":19,"Hiveblood":19,
+ "Dash Slash":20,"Quick Slash":20,"Great Slash":21,"Shape of Unn":21,"Baldur Shell":21,"Joni's Blessing":22,"Cyclone Slash":22,
+ "Grimmchild / Carefree Melody":23,"Nailmaster's Glory":23,"Coiled Nail":24,
+ "Lifeblood Heart":25,"Longnail":25,"Steady Body":25,"Shaman Stone":25,"Quick Focus":25,"Vessel Fragment 1":25,"Vessel Fragment 2":25,"Vessel Fragment 4":25,"Mask Shard 3":25,"Mask Shard 4":25,"Mask Shard 9":25,"Stalwart Shell":25,"Sprintmaster":25,"Heavy Blow":25,"Fragile Heart":25,"Fragile Greed":25,"Fragile Strength":25,
+ "Uumuu":26,"Monomon the Teacher":26,"Howling Wraiths":26,"Mask Shard 10":27,"No Eyes":27,"Vessel Fragment 3":27,"Vessel Fragment 5":28,
+ "Trial of the Warrior":29,"Trial of the Conqueror":29,"Hornet Sentinel":29,"King's Brand":29,"Flukenest":30,
+ "Abyss Shriek":31,"Lifeblood Core":31,"Shade Cloak":31,"Sharp Shadow":32,"Vessel Fragment 6":32,"Mask Shard 13":33,"Descending Dark":33,
+ "Xero":34,"Dream Wielder":34,"Soul Eater":34,"Pure Nail":35,"Watcher Knight":35,"Lurien the Watcher":35,"Marmu":36,"Traitor Lord":36,
+ "Elder Hu":37,"Mask Shard 12":37,"Galien":38,"Weaversong":38,"Herrah the Beast":38,"Gorb":39,
+ "The Collector":40,"Markoth":40,"Grubberfly's Elegy":40,"Vessel Fragment 7":40,"Vessel Fragment 8":41,"Mask Shard 15":41,"Mask Shard 16":41,
+ "Glowing Womb":42,"Awoken Dream Nail":42,"Vessel Fragment 9":43,"Kingsoul / Void Heart":43,
+ "Troupe Master Grimm":44,"Nightmare King Grimm or Banishment":44,
+ "Trial of the Fool":45,"Godtuner":45,"Pantheon of the Master":45,"Pantheon of the Artist":45,"Pantheon of the Sage":45,"Pantheon of the Knight":45,"Seer's final words":45}
+};
+// Silksong: progression order assembled from community area-order guides plus each item's ability gate.
+const SSR={
+ credit:'Area order follows the community walkthroughs (Nintendo Life\'s recommended route and All Things How\'s area order); items are slotted in once their ability gate is met. Some side areas can be done earlier or later.',
+ url:'https://www.nintendolife.com/guides/hollow-knight-silksong-progression-guide-recommended-route',
+ stages:[
+ [1,'Act 1','Moss Grotto & Bone Bottom','Pebb sells a shard and the Brooch; Shakra\'s Compass is cheap.'],
+ [2,'Act 1','The Marrow & Mosshome','Free the Bell Beast for the first Silk Heart; Silkspear is in Mosshome.'],
+ [3,'Act 1','Deep Docks','Swift Step, Forge Daughter\'s shop and the first Crafting Kit.'],
+ [4,'Act 1','Far Fields & Pilgrim\'s Rest','The Seamstress gives the Drifter\'s Cloak; Mort sells the first pouch.'],
+ [5,'Act 1','Hunter\'s March','Needs the Drifter\'s Cloak. Buy from Mottled Skarr while he\'s alive.'],
+ [6,'Act 1','Greymoor','Thread Storm, Reaper Crest, and the Flea Brew after 5 fleas.'],
+ [7,'Act 1','Shellwood','Sister Splinter, then Cling Grip.'],
+ [8,'Act 1','Bellhart','Widow gives Needolin and the first needle upgrade; town wishes start here.'],
+ [9,'Act 1','Cling Grip & Needolin sweep','Weavenest Atla, Wormways, Bonegrave, the Beast Crest chapel and Greymoor\'s balloon climb.'],
+ [10,'Act 1','The Slab','Optional in Act 1 — one spool fragment near the Bellway.'],
+ [11,'Act 1','Blasted Steps / Sinner\'s Road','Pinstress, Grindle and Lumble (win the Dice before Clawline). Sinner\'s Road also leads to Cross Stitch.'],
+ [12,'Act 2','Underworks & Choral Chambers','Clawline in the Cauldron; the Twelfth Architect\'s shop.'],
+ [13,'Act 2','Songclave & Grand Gate','Jubilana\'s shop and wishes, Mooshka at the Grand Gate.'],
+ [14,'Act 2','Cogwork Core, Whispering Vaults & The Stage','Cogwork Dancers, the Vaults puzzle and Trobbio. First Pale Oil sits in Choral Chambers.'],
+ [16,'Act 2','Mount Fay','Faydown Cloak, the Memory Crystal tunnel and the Ruined Tool.'],
+ [17,'Act 2','Faydown Cloak sweep','Back to Grindle, the Skull Cave and the Deep Docks lava course.'],
+ [18,'Act 2','High Halls','Rosary Bank, Second Sentinel and the tall left room.'],
+ [19,'Act 2','Memorium, Sands of Karak, Voltnest & Wisp Thicket','Areas that open after Mount Fay.'],
+ [20,'Act 2','Whiteward','The Unravelled and Sherma\'s wish; needs the White Key.'],
+ [21,'Act 2','Bilewater & Putrified Ducts','Phantom, the Twisted Bud chain and Huntress.'],
+ [22,'Act 2','The Slab: First Sinner','Rune Rage and the northeast shard.'],
+ [23,'Act 2','Wishes & clean-up','Turn in wishes, flea milestones, 25 tools for the Architect\'s Key, 32 crest slots for Sylphsong.'],
+ [24,'Act 2','Sea of Sorrow','Opens mid-Act 2: take The Forgotten Sea wish in Bellhart, then the wall past Fleatopia in Putrified Ducts.'],
+ [25,'Act 2','The Cradle','Lace — end of Act 2.'],
+ [26,'Act 3','The Abyss','Silk Soar and the Farsight.'],
+ [27,'Act 3','Act 3 sweep','Silk Soar secrets, last wishes, all fleas, final Pale Oil and the Red Memory.']
+ ],
+ map:{"Mask Shard 1":1,"Spool Fragment 1":1,"Magnetite Brooch":1,"Compass":1,
+ "Silkspear":2,"Druid's Eye":2,"Silk Heart 1":2,"Straight Pin":2,"Shard Pendant":2,"Mask Shard 3":2,
+ "Swift Step":3,"Sting Shard":3,"Magma Bell":3,"Crafting Kit 1":3,"Flintslate":3,"Spool Fragment 2":3,
+ "Warding Bell":4,"Mask Shard 4":4,"Weighted Belt":4,"Tool Pouch 1":4,"Silkspeed Anklets":4,
+ "Curveclaw / Curvesickle":5,"Fractured Mask":5,
+ "Thread Storm":6,"Threefold Pin":6,"Flea Brew":6,"Pimpillo":6,"Reaper Crest":6,
+ "Cling Grip":7,"Longpin":7,"Mask Shard 5":7,"Pollip Pouch":7,
+ "Needolin":8,"Sharpened Needle":8,"Spool Fragment 4":8,"Multibinder":8,"Tool Pouch 2":8,"Crafting Kit 2":8,
+ "Weavelight":9,"Mask Shard 6":9,"Spool Fragment 5":9,"Dead Bug's Purse":9,"Mask Shard 2":9,"Wanderer Crest":9,"Beast Crest":9,"Spool Fragment 3":9,
+ "Spool Fragment 6":10,
+ "Needle Strike":11,"Barbed Bracelet":11,"Tacks":11,"Thief's Mark":11,"Magnetite Dice":11,
+ "Clawline":12,"Delver's Drill":12,"Cogwork Wheel":12,"Scuttlebrace":12,"Sawtooth Circlet":12,"Crafting Kit 3":12,"Spool Fragment 8":12,"Spool Fragment 12":12,
+ "Ascendant's Grip":13,"Spool Fragment 7":13,"Spool Fragment 9":13,"Mask Shard 7":13,"Spool Extender":13,"Spider Strings":13,"Spool Fragment 14":13,
+ "Mask Shard 8":14,"Spool Fragment 11":14,"Mask Shard 9":14,"Shining Needle":14,"Claw Mirror":14,
+ "Mask Shard 12":16,"Memory Crystal":16,"Silkshot":16,
+ "Snitch Pick":17,"Crafting Kit 4":17,"Spool Fragment 18":17,"Mask Shard 16":17,"Mask Shard 11":17,"Spool Fragment 15":17,
+ "Cogfly":18,"Rosary Cannon":18,"Reserve Bind":18,"Spool Fragment 16":18,
+ "Voltvessels":19,"Spool Fragment 17":19,"Conchcutter":19,"Wispfire Lantern":19,"Mask Shard 15":19,"Volt Filament":19,
+ "Silk Heart 2":20,"Injector Band":20,"Spool Fragment 10":20,"Spool Fragment 13":20,
+ "Cross Stitch":21,"Mask Shard 14":21,"Quick Sling":21,"Throwing Ring":21,"Wreath of Purity":21,"Longclaw":21,"Witch Crest":21,
+ "Rune Rage":22,"Mask Shard 13":22,
+ "Mask Shard 10":23,"Tool Pouch 3":23,"Tool Pouch 4":23,"Hivesteel Needle":23,"Plasmium Phial":23,"Sharpdart":23,"Architect Crest":23,"Sylphsong":23,
+ "Saltpillo":24,"Linecaster":24,"Salt Satchel":24,"Deep Pearl":24,"Trextant":24,"Seafarer Crest":24,"Evolved Seafarer Crest":24,
+ "Silk Heart 3":25,"Silk Soar":26,
+ "Pale Nails":27,"Shaman Crest":27,"Mask Shard 17":27,"Mask Shard 18":27,"Mask Shard 19":27,"Mask Shard 20":27,"Pin Badge":27,"Egg of Flealia":27,"Pale Steel Needle":27,"Everbloom":27}
+};
+
+/* ---------- SILKSONG FISH (Reelbugs) — from the fish checklist; extra, not part of completion % ---------- */
+const FISH_LURE={L:{n:'Linecaster',c:'#d9e6ea'},V:{n:'Lava',c:'#ff7a3d'},B:{n:'Lifeblood',c:'#4fc8ff'}};
+const FISH_NEED={V:22,B:36};
+const FISH=[
+['Spindlefin','L','sea','The Pillar','Ocean around The Pillar'],['Slig','L','sea','Pharloom Bay','Anywhere in Pharloom Bay'],['Sea Criggle','L','sea','Pharloom Bay','Anywhere in Pharloom Bay'],['Squibble','L','sea','Saltbreak Manor','Open sea around the manor'],['Flinnlin','L','sea','Saltbreak Manor','Open sea around the manor'],['Cuegong','L','sea','Saltbreak Manor','Open sea around the manor'],['Salt Urchin','L','sea','Clambite Clove','Waters of Clambite Clove'],['Red Grendis','L','sea','Clambite Clove','Waters of Clambite Clove'],['Shell Hermit','L','sea','Sharpshoal Reef','Reef waters'],['Pod Hermit','L','sea','Sharpshoal Reef','Reef waters'],['Cone Hermit','L','sea','Sharpshoal Reef','Reef waters'],['Plasmified Squibble','B','sea','Gamorga','Gamorga’s ocean'],['Watertokk','B','sea','Gamorga','Gamorga’s ocean'],['Plasmella','B','sea','Gamorga','Gamorga’s ocean'],['Sorsha','L','sea','Drowned Depths','Upper levels'],['Lydra','L','sea','Drowned Depths','Upper levels'],['Laoma','L','sea','Drowned Depths','Upper levels'],['Sea Gel','L','sea','Drowned Depths','Upper levels'],['Plasmified Gel','B','sea','Drowned Depths','Upper levels'],['Plasmamor','B','sea','Drowned Depths','Upper levels'],['Grand Sea Gel','L','sea','Drowned Depths','The deepest part'],['Lady’s Veil','L','sea','Drowned Depths','The deepest part'],
+['Mosspuggle','L','land','Moss Grotto','The lake'],['Pendralin','L','land','Moss Grotto','The lake'],['Chask','V','land','The Marrow','The lava lake'],['Marrowmunda','V','land','The Marrow','The lava lake'],['Borne','V','land','The Marrow','The lava lake'],['Chuttle','V','land','The Marrow','The lava lake'],['Gem Chuttle','V','land','Diving Bell','Lava pool beneath the Diving Bell'],['Lavaslig','V','land','Deep Docks','Lava fall by the Deep Docks Bellway'],['Skurklin','V','land','Far Fields','Lava lake in the Fourth Chorus arena'],['Salornia','L','land','Far Fields','Cave with Sprintmaster Swift — likely Act 3'],['Greyleaf','L','land','Greymoor','Water next to Halfway Home'],['Raggle','L','land','Greymoor','Water next to Halfway Home'],['Squarb','L','land','Greymoor','Craw Lake'],['Ooglig','L','land','Wisp Thicket','The pool'],['Pondpollo','L','land','Shellwood','Ponds — best is just left of Bellhart'],['Splinterswim','L','land','Shellwood','Ponds — best is just left of Bellhart'],['Mandara','L','land','Shellwood','Ponds — best is just left of Bellhart'],['Servitor Lis','L','land','Weavenest Atla','Pond in the small bench room'],['Gildspindle','L','land','High Halls','The pools'],['Engel','L','land','High Halls','The pools'],['Smelg','V','land','Underworks','Lava at the Cauldron'],['Shardfin','V','land','Underworks','Lava at the Cauldron'],['Crust Urchin','L','land','The Slab','Pool at the very bottom'],['Okara-kara','L','land','Mount Fay','Any pool'],['Mneminite','L','land','Mount Fay','Any pool'],['Mnemonodite','L','land','Mount Fay','Lake near Brightvein — Act 3 only'],['Scutter','L','land','Sinner’s Road','Waters of Sinner’s Road'],['Mucklip','L','land','Sinner’s Road','Waters of Sinner’s Road'],['Squittle','L','land','Bilewater','Bilewater pools'],['Morg','L','land','Bilewater','Bilewater pools'],['Golsac','L','land','Bilewater','Bilewater pools'],['Scradlug','L','land','Bilewater','Where the Slubberlugs live'],['Spit Squittle','L','land','Putrified Ducts','Right under the Bellway'],['Gorrag','L','land','Putrified Ducts','Right under the Bellway'],['Whitewing','L','land','Pale Lake','Near Fleatopia'],['Fleur','L','land','Pale Lake','Near Fleatopia'],['Floonid','L','land','Pale Lake','Near Fleatopia'],['Greenleaf','L','land','Verdania','Pools in Verdania or Memorium']
+];
+const FISH_IMG={"Spindlefin":"tltkj2czpq9935xg3xp3e1h9pfr7","Slig":"1nc6wz4yxhg0kexguz8z51ud7hew","Squibble":"ggh6saf3unfivyztbz3g7ez8qbnm","Flinnlin":"e2go39pfgxqu5de2k4r4gyxsas4l","Sea Criggle":"cnbs9vzqciwzeldyclf578j4apku","Salt Urchin":"twz6zil6b0ix7wzavh0a6gmqlzcf","Cuegong":"f6jwtntxyyulrljwkdi9mbrbm0n4","Shell Hermit":"0aq1fsek77t1n8ajl6a33qqvzxu6","Pod Hermit":"jv5v8s9xj41oumkk1vdapgu1chfm","Cone Hermit":"in583f1jiw5x4xtrtra0xrdtsa7x","Red Grendis":"fuleumm87x7xwser5lqldtz7yly6","Plasmified Squibble":"yfbe7yjpxlg1m8qb1hpz9r7dne0b","Watertokk":"ieqyo5kg4adbtsu8abwvd78yejpp","Plasmella":"f6qqpk39zh5yq87w3ttnwgskhy0w","Sorsha":"igtmrkw8yuk4oomj5zdzayus00g9","Lydra":"ri2md4pb5chdgbf721w6znx7ex74","Laoma":"g2afrtcp6f7tv3cmyqs9ghzirl2l","Sea Gel":"5z56nnmaogjxn20syk3oiftmywjh","Plasmified Gel":"09i540210a5krlaqbd5vhkmqiemi","Plasmamor":"cgdmcr3jp60beivv1r4pal9jf9ob","Grand Sea Gel":"89w9d951j8qtk9dfg350ysoepwm2","Lady’s Veil":"pt6v4jdaq5fi1ik95jv0ey0zpuz7","Mosspuggle":"rliknj2m2mxybffefdl1tv5meuxv","Pendralin":"n01025ipfhj5m9r7y1uo659500mw","Chask":"vplje7k4ic4twp9ajm7jwb1pitr0","Marrowmunda":"ihhjfbwuolbylexgucio8xhazc37","Borne":"ojb8ok174xoh9g7gilu21vldfjyt","Chuttle":"i0xqitd9ja645lbhsnw14k4xspm1","Gem Chuttle":"dop4s3apcao38x77v1q6rbxqn9i8","Lavaslig":"xltcc4fcp2kgk83pg6udd0mvbugi","Skurklin":"yqdex7n27gf9usfi6wel782xzt8b","Salornia":"ub53eibq9v87xlsdt65k601zge7h","Greyleaf":"d9dlli4pu24bn2nrwq9kj54ypp43","Raggle":"kbycvmor97zzjc0hgwq78iqkz4by","Squarb":"w1904jrg86s24mh5wmlpyrdgwd3u","Ooglig":"lx2k9e2w1uvdzz1spfqr5dix8okt","Pondpollo":"1h6e5ud7ofjv9fpbk5gnjv0yxwaz","Splinterswim":"z552d5td8mam0d2bex2cu310h6el","Mandara":"4keper0osmypu4n0ulfenlfazxy9","Servitor Lis":"xzozjeyu98oylczf9dmow9qwjhy6","Gildspindle":"lp529losnlljzg3o0ofrv2pzn7v5","Engel":"oauts9h89yq5n9p02ygva7wecun3","Smelg":"mjnkt46h76zujeopyblus945x9n0","Shardfin":"uhpc1zmb7dc9b1siwodhblsjiak7","Crust Urchin":"3mlkimhzdpum64qt93wxafcsvc05","Okara-kara":"36g8cu1d0xim4ct7ce2lvtp19wo4","Mneminite":"yqydln1che1nlbbtaw8158g16407","Mnemonodite":"8br6jemou1nqqkex1o45gvc0prlo","Scutter":"4s5dl3nofvto3lak4v5h2etzgz4x","Mucklip":"9sdmfcwr5jpnnslt0rjgtbx8y5iv","Squittle":"uxm4999ww45id01b6pt31mbdhenp","Morg":"d4a821kcg5wo67pgnygn91ks53ux","Scradlug":"zwlo5l2rkle0xkz5nye926hdc8u9","Golsac":"chpsh3xe3fqyaookwbjlbvuyc2q9","Spit Squittle":"bb5sxaymu1lznttj49fyrw2ydw3e","Gorrag":"gainba9go8ux8levshgb6wz7368c","Whitewing":"f7ueywfic6nykfldvyntw33aeq06","Fleur":"fjdx4leutqcq3sqesxemthm8ods6","Floonid":"6uo5mp28d2z6yryrrgs8xsj5crea","Greenleaf":"38rw5aqjcz4ewqltped2hyotwgzf"};
+SSC.push({k:'fish',n:'Fish (Reelbugs)',c:'#4fc8ff',w:0,extra:true,note:'Extra — fishing does not count toward the completion %. Fishing opens with the Linecaster from Saltservant Scratch in Saltbreak Manor (Sea of Sorrow). Hand your species count to Scratch: 22 species earn the Lava Lure, 36 the Lifeblood Lure (via a key to a locked door in the manor, which also opens the secret boss Plasmidia), and all 60 the Reeler\'s Memento trophy for your Bellhart home plus the Angler achievement. Some species also turn up outside the spots listed.'});
+FISH.forEach(f=>SS.push(['fish',f[0],'https://img.game8.co/'+FISH_IMG[f[0]],f[3]+(f[2]==='sea'?' · Sea of Sorrow':''),f[4],[],f[1]]));
+SSR.stages.splice(SSR.stages.findIndex(s=>s[0]===24)+1,0,[24.5,'Act 2','Fishing (extra)','Once you have the Linecaster: Sea of Sorrow and Pharloom waters first, lava fish after the Lava Lure (22 species), Plasmium fish after the Lifeblood Lure (36). Doesn\'t count toward %.']);
+FISH.forEach(f=>SSR.map[f[0]]=24.5);
+
+const GAMES={
+ hk:{key:'hk-112-v1',title:'Hollow Knight 112% checklist',lede:'Every point that counts toward Hollow Knight\'s maximum 112% — 100% from the base game plus 12% from the free content packs. Tap the circle to mark an item collected; tap the card to see where it is on the map.',max:112,
+  ms:[[100,'Completion','var(--soul)'],[112,'Pure Completion','var(--pearl)']],cats:HKC,data:HK,
+  info:'What 112% gets you',steps:[
+   ['100','Completion achievement','Reach 100% and see any ending. You can check the number on the inventory screen once you have World Sense from the Temple of the Black Egg.','var(--soul)'],
+   ['112','Pure Completion','The full total, including the Grimm Troupe, Lifeblood, Godmaster and the four content-pack charms.','var(--pearl)'],
+   ['0%','Not counted','Grubs, Stag Stations, maps, Hunter\'s Journal, Pantheon of Hallownest and most bosses outside the 14 listed. Some are still needed to unlock things that count.','var(--mute)']]},
+ ss:{key:'ss-107-v1',title:'Silksong completion checklist',lede:'Silksong tops out at 107%: the base game\'s 100% plus 7% from the free Sea of Sorrow update — it does not go to 112%. Tap the circle to mark an item collected; tap the card to see where it is on the map.',max:107,
+  ms:[[93,'Act 2 cap','var(--mute)'],[100,'Completion','var(--soul)'],[107,'Max','var(--pearl)']],cats:SSC,data:SS,
+  info:'What completion gets you',steps:[
+   ['93','Act 2 ceiling (base game)','Seven points are locked behind Act 3: a mask, Pale Steel Needle, Pin Badge, Pale Nails, Shaman Crest, Silk Soar and Everbloom. Sea of Sorrow\'s 7% makes 100% reachable before Act 3.','var(--mute)'],
+   ['100','Completion achievements','Completion, Speed Completion (under 30 hours) and Steel Heart (Steel Soul) all need 100% plus an ending. Build the Farsight in your Bellhart home to see the number.','var(--soul)'],
+   ['0%','Not counted','Bosses, Wishes, Fleas, maps, Bellways and the Hunter Crest add nothing directly — but many are needed to unlock items that do.','var(--mute)']]}
+};
+
+/* ---------- MAP SHOTS (wiki originals; a 340px thumbnail is derived for the card) ---------- */
+const MAPS={
+"Wayward Compass":"2/2c/Mapshot_HK_Iselda_01.png","Gathering Swarm":"4/41/Mapshot_HK_Sly_02.png","Stalwart Shell":"4/41/Mapshot_HK_Sly_02.png","Soul Catcher":"2/2f/Mapshot_HK_Snail_Shaman_01.png","Shaman Stone":"d/de/Mapshot_HK_Salubra_01.png","Soul Eater":"c/c0/Mapshot_HK_Soul_Eater.png","Dashmaster":"9/91/Mapshot_HK_Dashmaster.jpg","Sprintmaster":"4/41/Mapshot_HK_Sly_02.png","Grubsong":"4/4b/Mapshot_HK_Mask_Shard_02.png","Grubberfly's Elegy":"4/4b/Mapshot_HK_Mask_Shard_02.png","Fragile Heart":"0/09/Mapshot_HK_Leg_Eater_01.png","Fragile Greed":"0/09/Mapshot_HK_Leg_Eater_01.png","Fragile Strength":"0/09/Mapshot_HK_Leg_Eater_01.png","Spell Twister":"f/fe/Mapshot_HK_Spell_Twister.png","Steady Body":"d/de/Mapshot_HK_Salubra_01.png","Heavy Blow":"4/41/Mapshot_HK_Sly_02.png","Quick Slash":"a/a6/Mapshot_HK_Quick_Slash.png","Longnail":"d/de/Mapshot_HK_Salubra_01.png","Mark of Pride":"9/9d/Mapshot_HK_Mark_of_Pride.png","Fury of the Fallen":"5/58/Mapshot_HK_Fury_of_the_Fallen.jpg","Thorns of Agony":"5/52/Mapshot_HK_Thorns_of_Agony.png","Baldur Shell":"b/b4/Mapshot_HK_Baldur_Shell.jpg","Flukenest":"c/c1/Mapshot_HK_Flukemarm_01.jpg","Defender's Crest":"5/5b/Mapshot_HK_Dung_Defender_01.jpg","Glowing Womb":"9/90/Mapshot_HK_Glowing_Womb.jpg","Quick Focus":"d/de/Mapshot_HK_Salubra_01.png","Deep Focus":"1/1f/Mapshot_HK_Deep_Focus.png","Lifeblood Heart":"d/de/Mapshot_HK_Salubra_01.png","Lifeblood Core":"8/89/Mapshot_HK_Lifeblood_Core.png","Joni's Blessing":"0/00/Mapshot_HK_Joni_01.png","Hiveblood":"9/98/Mapshot_HK_Hiveblood.png","Spore Shroom":"f/f6/Mapshot_HK_Spore_Shroom.png","Sharp Shadow":"6/65/Mapshot_HK_Sharp_Shadow.png","Shape of Unn":"2/20/Mapshot_HK_Unn_01.jpg","Nailmaster's Glory":"4/41/Mapshot_HK_Sly_02.png","Weaversong":"1/11/Mapshot_HK_Weavers_Den.png","Dream Wielder":"1/18/Mapshot_HK_Seer_01.png","Dreamshield":"c/ce/Mapshot_HK_Dreamshield.png","Grimmchild / Carefree Melody":"9/9b/Mapshot_HK_Brumm_01.png","Kingsoul / Void Heart":"5/56/Mapshot_HK_White_Lady_01.png",
+"Vengeful Spirit":"2/2f/Mapshot_HK_Snail_Shaman_01.png","Desolate Dive":"c/c5/Mapshot_HK_Desolate_Dive_01.png","Howling Wraiths":"7/7e/Mapshot_HK_Howling_Wraiths_01.png","Shade Soul":"a/a5/Mapshot_HK_Shade_Soul_01.png","Descending Dark":"1/16/Mapshot_HK_Descending_Dark_01.png","Abyss Shriek":"a/a8/Mapshot_HK_Abyss_Shriek_01.png",
+"Mothwing Cloak":"3/3f/Mapshot_HK_Mothwing_Cloak_01.png","Mantis Claw":"b/bf/Mapshot_HK_Mantis_Claw_01.png","Crystal Heart":"4/40/Mapshot_HK_Crystal_Heart_01.png","Monarch Wings":"f/f4/Mapshot_HK_Monarch_Wings_01.png","Isma's Tear":"7/75/Mapshot_HK_Isma%27s_Tear_01.png","Shade Cloak":"0/06/Mapshot_HK_Shade_Cloak_01.png","King's Brand":"8/84/Mapshot_HK_King%27s_Brand.png",
+"Sharpened Nail":"6/61/Mapshot_HK_Nailsmith_01.png","Channelled Nail":"6/61/Mapshot_HK_Nailsmith_01.png","Coiled Nail":"6/61/Mapshot_HK_Nailsmith_01.png","Pure Nail":"6/61/Mapshot_HK_Nailsmith_01.png",
+"Cyclone Slash":"a/a2/Mapshot_HK_Nailmaster_Mato_01.png","Dash Slash":"d/dc/Mapshot_HK_Nailmaster_Oro_01.png","Great Slash":"c/ca/Mapshot_HK_Nailmaster_Sheo_01.png",
+"Dream Nail":"6/68/Mapshot_HK_Dream_Nail_01.png","Awoken Dream Nail":"1/18/Mapshot_HK_Seer_01.png","Seer's final words":"1/18/Mapshot_HK_Seer_01.png",
+"Monomon the Teacher":"b/b2/Mapshot_HK_Dreamers_03.png","Lurien the Watcher":"e/e5/Mapshot_HK_Dreamers_04.png","Herrah the Beast":"d/db/Mapshot_HK_Dreamers_05.png",
+"False Knight":"5/50/Mapshot_HK_False_Knight_01.png","Hornet Protector":"3/3f/Mapshot_HK_Mothwing_Cloak_01.png","Gruz Mother":"a/ac/Mapshot_HK_Gruz_Mother_01.png","Mantis Lords":"b/b9/Mapshot_HK_Mantis_Lords_01.jpg","Soul Master":"d/d1/Mapshot_HK_Soul_Master_01.jpg","Brooding Mawlek":"c/c5/Mapshot_HK_Brooding_Mawlek_01.jpg","Dung Defender":"5/5b/Mapshot_HK_Dung_Defender_01.jpg","Broken Vessel":"5/55/Mapshot_HK_Broken_Vessel_01.jpg","Watcher Knight":"4/44/Mapshot_HK_Watcher_Knights_01.jpg","Uumuu":"a/ae/Mapshot_HK_Quirrel_08.png","Nosk":"b/bc/Mapshot_HK_Nosk_01.jpg","Traitor Lord":"b/b2/Mapshot_HK_Traitor_Lord_01.png","Hornet Sentinel":"f/f5/Mapshot_HK_Hornet_Sentinel_01.png","The Collector":"7/7d/Mapshot_HK_Collector_01.jpg",
+"Gorb":"0/06/Mapshot_HK_Gorb_01.jpg","Elder Hu":"e/e7/Mapshot_HK_Elder_Hu_01.png","Marmu":"a/ad/Mapshot_HK_Marmu_01.png","No Eyes":"6/6c/Mapshot_HK_No_Eyes_01.png","Xero":"4/45/Mapshot_HK_Xero_01.jpg","Galien":"5/56/Mapshot_HK_Galien_01.png","Markoth":"0/01/Mapshot_HK_Markoth_01.jpg",
+"Trial of the Warrior":"e/ee/Screenshot_HK_Colosseum_of_Fools_01.png","Trial of the Conqueror":"e/ee/Screenshot_HK_Colosseum_of_Fools_01.png","Trial of the Fool":"e/ee/Screenshot_HK_Colosseum_of_Fools_01.png",
+"Troupe Master Grimm":"9/9b/Mapshot_HK_Brumm_01.png","Nightmare King Grimm or Banishment":"9/9b/Mapshot_HK_Brumm_01.png","Hive Knight":"a/a8/Mapshot_HK_Hive_Knight_01.jpg",
+"Godtuner":"f/fe/Mapshot_HK_Godseeker_01.png","Pantheon of the Master":"b/ba/Screenshot_HK_Godhome_01.png","Pantheon of the Artist":"b/ba/Screenshot_HK_Godhome_01.png","Pantheon of the Sage":"b/ba/Screenshot_HK_Godhome_01.png","Pantheon of the Knight":"b/ba/Screenshot_HK_Godhome_01.png",
+"Straight Pin":"c/c6/Mapshot_SS_Marrow_Prison.png","Threefold Pin":"4/41/Mapshot_SS_Threefold_Pin.png","Sting Shard":"f/ff/Mapshot_SS_Forge_Daughter_01.png","Tacks":"0/0a/Mapshot_SS_Crull_and_Benjin_01.png","Longpin":"f/fd/Mapshot_SS_Longpin.png","Curveclaw / Curvesickle":"1/1f/Mapshot_SS_Mottled_Skarr.png","Throwing Ring":"b/bd/Mapshot_SS_Shakra_Trail%27s_End.png","Pimpillo":"0/08/Mapshot_SS_Pimpillo.png","Conchcutter":"c/c7/Mapshot_SS_Coral_Tower.png","Silkshot":"9/9b/Mapshot_SS_Silkshot_Original.png","Delver's Drill":"4/41/Mapshot_SS_Delver%27s_Drill.png","Cogwork Wheel":"b/bd/Mapshot_SS_Twelfth_Architect_01.png","Cogfly":"7/76/Mapshot_SS_Cogfly.png","Rosary Cannon":"e/e4/Mapshot_SS_Simple_Key_Use_High_Halls.png","Voltvessels":"4/4e/Mapshot_SS_Voltvessels.png","Flintslate":"b/b8/Mapshot_SS_Flintslate.png","Flea Brew":"3/3a/Mapshot_SS_Flea_Caravan_02.png","Plasmium Phial":"5/5f/Mapshot_SS_Alchemist_Zylotol_01.png",
+"Druid's Eye":"f/f8/Mapshot_SS_Moss_Druid.png","Magma Bell":"f/ff/Mapshot_SS_Forge_Daughter_01.png","Warding Bell":"8/8f/Mapshot_SS_Warding_Bell.png","Pollip Pouch":"2/2f/Mapshot_SS_Greyroot.png","Fractured Mask":"1/1f/Mapshot_SS_Mottled_Skarr.png","Multibinder":"f/fa/Mapshot_SS_Frey_01.png","Weavelight":"1/1b/Mapshot_SS_Weavelight.png","Sawtooth Circlet":"b/bd/Mapshot_SS_Twelfth_Architect_01.png","Injector Band":"9/95/Mapshot_SS_Injector_Band.png","Spool Extender":"3/3c/Mapshot_SS_Jubilana_01.png","Reserve Bind":"b/b7/Mapshot_SS_Second_Sentinel_03.png","Claw Mirror":"0/05/Mapshot_SS_Trobbio_01.png","Memory Crystal":"0/0c/Mapshot_SS_Memory_Crystal.png","Snitch Pick":"5/5c/Mapshot_SS_Grindle_01.png","Volt Filament":"3/33/Mapshot_SS_Voltnest.png","Quick Sling":"7/7a/Mapshot_SS_Quick_Sling.png","Wreath of Purity":"a/a0/Mapshot_SS_Wreath_of_Purity.png","Longclaw":"9/93/Mapshot_SS_Huntress_01.png","Wispfire Lantern":"7/76/Mapshot_SS_Father_of_the_Flame_01.png","Egg of Flealia":"7/79/Mapshot_SS_Flea_Caravan_01.png","Pin Badge":"5/5a/Mapshot_SS_Pinstress_02.png",
+"Compass":"c/c8/Mapshot_SS_Shakra_01.png","Shard Pendant":"f/fd/Mapshot_SS_Shard_Pendant.png","Magnetite Brooch":"e/e7/Mapshot_SS_Pebb_01.png","Weighted Belt":"2/2d/Mapshot_SS_Pilgrim%27s_Rest.png","Barbed Bracelet":"2/2f/Mapshot_SS_Barbed_Bracelet.png","Dead Bug's Purse":"4/4e/Mapshot_SS_Dead_Bugs_Purse.png","Magnetite Dice":"6/6e/Mapshot_SS_Lumble_the_Lucky_01.png","Scuttlebrace":"b/bd/Mapshot_SS_Twelfth_Architect_01.png","Ascendant's Grip":"3/3c/Mapshot_SS_Jubilana_01.png","Spider Strings":"3/3c/Mapshot_SS_Jubilana_01.png","Silkspeed Anklets":"c/c2/Mapshot_SS_Silkspeed_Anklets.png","Thief's Mark":"5/5c/Mapshot_SS_Grindle_01.png",
+"Silkspear":"3/35/Mapshot_SS_Silkspear.png","Thread Storm":"a/aa/Mapshot_SS_Thread_Storm.png","Cross Stitch":"1/18/Mapshot_SS_Exhaust_Organ.png","Sharpdart":"7/73/Mapshot_SS_Sharpdart.png","Rune Rage":"d/d7/Mapshot_SS_First_Sinner.png","Pale Nails":"a/aa/Mapshot_SS_Pale_Nails.png",
+"Reaper Crest":"8/8c/Mapshot_SS_Reaper_Crest.png","Wanderer Crest":"2/27/Mapshot_SS_Wanderer_Crest.png","Beast Crest":"a/ae/Mapshot_SS_Beast_Crest.png","Witch Crest":"6/6d/Mapshot_SS_Twisted_Bud.png","Architect Crest":"8/84/Mapshot_SS_Architect_Crest.png","Shaman Crest":"7/7a/Mapshot_SS_Red_Memory.png",
+"Needolin":"9/96/Mapshot_SS_Widow_01.png","Swift Step":"f/f6/Mapshot_SS_Swift_Step.png","Cling Grip":"f/f2/Mapshot_SS_Cling_Grip.png","Clawline":"f/f1/Mapshot_SS_Clawline_01.png","Silk Soar":"3/38/Mapshot_SS_Silk_Soar.png","Sylphsong":"c/ce/Mapshot_SS_Eva_01.png","Needle Strike":"6/66/Mapshot_SS_Pinstress_01.png",
+"Tool Pouch 1":"2/2d/Mapshot_SS_Pilgrim%27s_Rest.png","Tool Pouch 2":"c/c6/Mapshot_SS_Marrow_Prison.png","Tool Pouch 3":"3/35/Mapshot_SS_Hunter%27s_Journal.png","Tool Pouch 4":"c/cc/Mapshot_SS_Flea_Caravan_04.png","Crafting Kit 1":"f/ff/Mapshot_SS_Forge_Daughter_01.png","Crafting Kit 2":"1/14/Mapshot_SS_Creige_01.png","Crafting Kit 3":"b/bd/Mapshot_SS_Twelfth_Architect_01.png","Crafting Kit 4":"5/5c/Mapshot_SS_Grindle_01.png",
+"Silk Heart 1":"c/cb/Mapshot_SS_Bell_Beast_01.png","Silk Heart 2":"0/0b/Mapshot_SS_The_Unravelled_01.png","Silk Heart 3":"2/27/Mapshot_SS_Lace_01.png",
+"Sharpened Needle":"9/96/Mapshot_SS_Widow_01.png","Shining Needle":"5/58/Mapshot_SS_Pale_Oil_01.png","Hivesteel Needle":"d/d3/Mapshot_SS_Loyal_Mergwin_01.png","Pale Steel Needle":"e/ec/Mapshot_SS_Pale_Oil_03.png","Everbloom":"7/7a/Mapshot_SS_Red_Memory.png",
+"Saltpillo":"1/14/Scourer%27s_Fort_Map_Marked.png","Linecaster":"d/dd/Saltbreak_Manor_Map_Marked.png","Salt Satchel":"d/da/Screenshot_SS_Pharloom_Bay_01.png","Deep Pearl":"a/af/Mapshot_SS_Plasmidia_01.png","Trextant":"5/50/Screenshot_SS_Squill_01.png","Seafarer Crest":"1/14/Scourer%27s_Fort_Map_Marked.png","Evolved Seafarer Crest":"d/da/Screenshot_SS_Pharloom_Bay_01.png"
+};
+const MAPNOTE={"Shining Needle":"Map shows where the Pale Oil is.","Hivesteel Needle":"Map shows where the Pale Oil comes from.","Pale Steel Needle":"Map shows where the Pale Oil comes from.","Salt Satchel":"Pharloom Bay overview.","Evolved Seafarer Crest":"Pharloom Bay overview — Hatchery Rock is out in the bay.","Trextant":"Squill's shop.","Pantheon of the Master":"Godhome.","Pantheon of the Artist":"Godhome.","Pantheon of the Sage":"Godhome.","Pantheon of the Knight":"Godhome.","Trial of the Warrior":"The Colosseum of Fools.","Trial of the Conqueror":"The Colosseum of Fools.","Trial of the Fool":"The Colosseum of Fools."};
+const ICON={hk:{ms:'@6/69/Mask_Shard.png',vf:'@2/29/Vessel_Fragment.png'},ss:{ms:'@9/9b/Mask_Shard_%28Silksong%29.png',sf:'@1/1d/Spool_Fragment_Full.png'}};
+
+/* ---------- AREAS (for the area filter; sub-areas roll up to the main area) ---------- */
+const AREA_ALIAS={
+ hk:[["Dirtmouth","Dirtmouth"],["Distant Village","Deepnest"],["King's Pass","King's Pass"],["Ancestral Mound","Forgotten Crossroads"],["Forgotten Crossroads","Forgotten Crossroads"],["Resting Grounds","Resting Grounds"],["Fungal Wastes","Fungal Wastes"],["Mantis Village","Fungal Wastes"],["Soul Sanctum","City of Tears"],["City of Tears","City of Tears"],["Watcher's Spire","City of Tears"],["Tower of Love","City of Tears"],["Kingdom's Edge","Kingdom's Edge"],["Colosseum of Fools","Kingdom's Edge"],["Greenpath","Greenpath"],["Lake of Unn","Greenpath"],["Howling Cliffs","Howling Cliffs"],["Royal Waterways","Royal Waterways"],["Crystal Peak","Crystal Peak"],["The Abyss","The Abyss"],["The Hive","The Hive"],["Deepnest","Deepnest"],["Queen's Gardens","Queen's Gardens"],["White Palace","White Palace"],["Fog Canyon","Fog Canyon"],["Teacher's Archives","Fog Canyon"],["Ancient Basin","Ancient Basin"],["Godhome","Godhome"],["Queen's Station","Queen's Station"],["Stag Nest","Stag Nest"]],
+ ss:[["Moss Grotto","Moss Grotto"],["Ruined Chapel","Moss Grotto"],["Bone Bottom","Bone Bottom"],["Mosshome","Mosshome"],["The Marrow","The Marrow"],["Deep Docks","Deep Docks"],["Diving Bell","Deep Docks"],["Far Fields","Far Fields"],["Pilgrim's Rest","Pilgrim's Rest"],["Hunter's March","Hunter's March"],["Chapel of the Beast","Hunter's March"],["Greymoor","Greymoor"],["Halfway Home","Greymoor"],["Craw Lake","Greymoor"],["Chapel of the Reaper","Greymoor"],["Bonegrave","Bonegrave"],["Shellwood","Shellwood"],["Bellhart","Bellhart"],["Wormways","Wormways"],["Weavenest Karn","Wormways"],["Weavenest Atla","Weavenest Atla"],["The Slab","The Slab"],["Blasted Steps","Blasted Steps"],["Sinner's Road","Sinner's Road"],["Bilewater","Bilewater"],["Exhaust Organ","Bilewater"],["Underworks","Underworks"],["The Cauldron","Underworks"],["Chapel of the Architect","Underworks"],["Choral Chambers","Choral Chambers"],["Songclave","Songclave"],["Grand Gate","Grand Gate"],["Cogwork Core","Cogwork Core"],["Whispering Vaults","Whispering Vaults"],["The Stage","The Stage"],["Mount Fay","Mount Fay"],["Brightvein","Mount Fay"],["High Halls","High Halls"],["Memorium","Memorium"],["Sands of Karak","Sands of Karak"],["Voltnest","Voltnest"],["Wisp Thicket","Wisp Thicket"],["Whiteward","Whiteward"],["Putrified Ducts","Putrified Ducts"],["Fleatopia","Putrified Ducts"],["Pale Lake","Pale Lake"],["Verdania","Verdania"],["The Cradle","The Cradle"],["the Abyss","The Abyss"],["Red Memory","The Red Memory"],["Flea Caravan","Flea Caravan (travels)"],["Shakra","Shakra (travels)"],["Pharloom Bay","Pharloom Bay"],["The Pillar","The Pillar"],["Saltbreak Manor","Saltbreak Manor"],["Scourer's Fort","Scourer's Fort"],["Hatchery Rock","Hatchery Rock"],["Clambite Clove","Clambite Clove"],["Sharpshoal Reef","Sharpshoal Reef"],["Gamorga","Gamorga"],["Drowned Depths","Drowned Depths"]]
+};
+const OTHER_AREA='Wishes & upgrades';
+function areasOf(g,where){const w=where.replace(/’/g,"'").toLowerCase(),out=[];for(const [a,m] of AREA_ALIAS[g])if(w.includes(a.toLowerCase())&&!out.includes(m))out.push(m);return out.length?out:[OTHER_AREA]}
+const PIN='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5A4.5 4.5 0 0 0 8 1.5zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z" fill="currentColor"/></svg>';
+GAMES.hk.route=HKR;GAMES.ss.route=SSR;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const mapOf=r=>{const p=MAPS[r[1]];if(p)return {o:C+p,t:C+'thumb/'+p+'/340px-'+p.split('/').pop()};const m=/^@thumb\/(.+\/(?:Mapshot|Screenshot)[^/]+)\/\d+px-/.exec(r[2]||'');return m?{o:C+m[1],t:img(r[2])}:null};
+Object.entries(GAMES).forEach(([gk,G])=>{G.items=G.data.map((r,i)=>{const mp=mapOf(r),ic=ICON[gk][r[0]];return {no:i+1,cat:r[0],id:r[0]+'-'+slug(r[1]),name:r[1],img:img(ic||r[2]),map:mp,where:r[3],how:r[4],tags:r[5]||[],stage:G.route.map[r[1]],lure:r[6]||'',areas:areasOf(gk,r[3]),mnote:MAPNOTE[r[1]]||''}});G.catMap=Object.fromEntries(G.cats.map(c=>[c.k,c]));});
+const opened=new Set();
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--deep)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+let gk='hk',view='cat';try{gk=localStorage.getItem('hkss-game')||'hk';view=localStorage.getItem('hkss-view')||'cat'}catch(e){}
+if(!GAMES[gk])gk='hk';if(view!=='route')view='cat';
+let G,got;
+const F={q:'',st:'all',cat:'all',area:'all'};
+function areaList(){const m={};G.items.forEach(i=>i.areas.forEach(a=>m[a]=(m[a]||0)+1));return Object.entries(m).sort((x,y)=>x[0]===OTHER_AREA?1:y[0]===OTHER_AREA?-1:x[0].replace(/^The /,'').localeCompare(y[0].replace(/^The /,'')))}
+function fillAreas(){$('#areaF').innerHTML='<option value="all">All areas</option>'+areaList().map(([a,n])=>`<option value="${esc(a)}">${esc(a)} (${n})</option>`).join('');$('#areaF').value=F.area}
+function setArea(a){F.area=a;$('#areaF').value=a;list();const top=$('#list').getBoundingClientRect().top+scrollY-($('.bar').offsetHeight||0)-8;if(scrollY>top||a!=='all')scrollTo({top,behavior:'smooth'})}
+function areaNote(){if(F.area==='all')return '';const all=G.items.filter(i=>i.areas.includes(F.area)),n=all.filter(i=>got.has(i.id)).length;return `<div class="areabar">${PIN.replace('<svg','<svg width="18" height="18" style="color:var(--glow)"')}<b>${esc(F.area)}</b><span>${n} of ${all.length} got here</span><button class="ghost clrArea">Show all areas</button></div>`}
+// Saved as {id: time collected in ms}; older saves were a plain list of ids and still load (with no date).
+let when={};
+function load(){G=GAMES[gk];got=new Set();when={};try{const v=JSON.parse(localStorage.getItem(G.key)||'[]');if(Array.isArray(v))got=new Set(v);else{when=v||{};got=new Set(Object.keys(when))}}catch(e){}}
+const save=()=>{try{const o={};got.forEach(id=>o[id]=when[id]||0);localStorage.setItem(G.key,JSON.stringify(o))}catch(e){}};
+const fmtWhen=(t,v)=>{v=v||'Got';if(!t)return v+' (date not recorded)';const d=new Date(t);return v+' on '+d.toLocaleDateString()+' · '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+
+function fishCount(){return G.items.filter(i=>i.cat==='fish'&&got.has(i.id)).length}
+function catScore(c){const all=G.items.filter(i=>i.cat===c.k),n=all.filter(i=>got.has(i.id)).length;
+ return {n,t:all.length,pts:c.per?Math.floor(n/c.per):n*c.w,max:c.per?Math.floor(all.length/c.per):all.length*c.w};}
+function total(){return G.cats.reduce((s,c)=>s+catScore(c).pts,0)}
+
+function card(i,showCat){const c=G.catMap[i.cat],on=got.has(i.id),op=opened.has(i.id);
+ return `<div class="it"><div class="fish${on?' got':''}${op?' open':''}" data-id="${i.id}" role="button" tabindex="0" aria-expanded="${op}" style="--c:${c.c}">${i.img?`<img class="fi${/Mapshot|Screenshot/.test(i.img)?' map':''}" src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.classList.add('gone')">`:''}<button class="box" aria-pressed="${on}" aria-label="Mark ${esc(i.name)} as got">${tick}</button><span><span class="no">#${i.no}</span><h3>${esc(i.name)}</h3><p class="wh">${i.areas.map(a=>`<button class="area${F.area===a?' on':''}" data-area="${esc(a)}" aria-label="Show everything in ${esc(a)}">${PIN}${esc(a)}</button>`).join('')}${i.areas.join(', ')===i.where.replace(/’/g,"'")?'':`<span class="sub">${esc(i.where)}</span>`}</p>${on?`<p class="when"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(fmtWhen(when[i.id],i.lure?'Caught':'Got'))}</p>`:''}<p>${esc(i.how)}</p><span class="tags">${showCat?`<span class="tag">${esc(c.n)}</span>`:''}${i.lure?(()=>{const L=FISH_LURE[i.lure],need=FISH_NEED[i.lure],lock=need&&fishCount()<need;return `<span class="tag" style="--c:${L.c}">${L.n} lure${lock?' · unlocks at '+need:''}</span><span class="tag alt">Extra · no %</span>`})():`<span class="tag">${c.per?'1/'+c.per+' of 1%':c.w+'%'}</span>`}${i.tags.map(t=>`<span class="tag alt">${esc(t)}</span>`).join('')}${i.map?'<span class="tag alt mapt">Map ▾</span>':''}</span></span>${i.map?`<figure class="mp"><button class="mapbtn" data-full="${esc(i.map.o)}" data-name="${esc(i.name)}" aria-label="Enlarge map for ${esc(i.name)}"><img src="${esc(i.map.t)}" alt="Map location of ${esc(i.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.mp').classList.add('gone')"></button><figcaption>${esc(i.mnote?i.mnote+' ':'')}Tap the map to enlarge.</figcaption></figure>`:''}</div></div>`}
+
+function list(){
+ const q=F.q.trim().toLowerCase();
+ const rows=G.items.filter(i=>(F.cat==='all'||i.cat===F.cat)&&(F.area==='all'||i.areas.includes(F.area))&&(F.st==='all'||(F.st==='done')===got.has(i.id))&&(!q||(i.name+' '+i.where+' '+i.areas.join(' ')+' '+i.how).toLowerCase().includes(q)));
+ let out='';
+ if(view==='route'){
+  const R=G.route;let act='';
+  out=areaNote()+`<p class="credit">${R.credit} <a href="${R.url}">See the original route</a>.</p>`;
+  out+=R.stages.map((s,idx)=>{const f=rows.filter(i=>i.stage===s[0]);if(!f.length)return '';
+   const all=G.items.filter(i=>i.stage===s[0]),n=all.filter(i=>got.has(i.id)).length;
+   let h='';if(s[1]&&s[1]!==act){act=s[1];h=`<h2 class="act">${esc(act)}</h2>`}
+   return h+`<section class="grp"><h2><span class="st">Step ${idx+1}</span>${esc(s[2])} <span>${n} of ${all.length} got</span></h2><p class="note">${esc(s[3])}</p><div class="grid">${f.map(i=>card(i,true)).join('')}</div></section>`}).join('');
+  if(!rows.length)out+='<p class="empty">Nothing matches these filters.</p>';
+ }else{
+  out=areaNote()+G.cats.map(c=>{const f=rows.filter(i=>i.cat===c.k);if(!f.length)return '';
+   const s=catScore(c),val=c.per?`every ${c.per} = 1%`:`${c.w}% each`;
+   return `<section class="grp"><h2>${esc(c.n)} <span>${c.extra?`${s.n} of ${s.t} caught · not counted in %`:`${s.n} of ${s.t} · ${s.pts} / ${s.max}% · ${val}`}</span></h2>${c.note?`<p class="note">${esc(c.note)}</p>`:''}<div class="grid">${f.map(i=>card(i,false)).join('')}</div></section>`}).join('')||'<p class="empty">Nothing matches these filters.</p>';
+ }
+ $('#list').innerHTML=out;
+}
+
+function header(){
+ document.body.dataset.game=gk;
+ $('#title').textContent=G.title;$('#lede').textContent=G.lede;$('#infoH').textContent=G.info;
+ document.querySelectorAll('.games button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gk));
+ document.querySelectorAll('#viewF button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+ fillAreas();
+ $('#catF').innerHTML='<option value="all">All categories</option>'+G.cats.map(c=>`<option value="${c.k}">${esc(c.n)}</option>`).join('');$('#catF').value=F.cat;
+ $('#steps').innerHTML=G.steps.map(s=>`<div class="step" style="--c:${s[3]}"><b>${s[0]}${/\d$/.test(s[0])?'%':''}</b><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
+}
+
+function stats(){
+ const n=total();
+ $('#n').textContent=n;$('#max').textContent=' / '+G.max+'%';
+ const core=G.items.filter(i=>!G.catMap[i.cat].extra),fc=G.items.length-core.length;
+ $('#pct').textContent=`${core.filter(i=>got.has(i.id)).length} of ${core.length} checklist items`+(fc?` · ${fishCount()} / ${fc} fish`:'')+(n>=G.max?' — all done!':'');
+ $('#cats').innerHTML=G.cats.map(c=>{const s=catScore(c);return `<button class="cat" data-k="${c.k}" aria-pressed="${F.cat===c.k}" style="--c:${c.c}"><b>${c.extra?s.n+' / '+s.t:s.pts+' / '+s.max+'%'}</b><span>${esc(c.n)}${c.extra?' · extra':''}</span></button>`}).join('');
+ draw();
+}
+
+// Hollow Knight: the Knight walks a glowing path; soul vessels mark the milestones.
+// Silksong: Hornet rides a crimson silk thread; Pharloom bells mark the milestones.
+// Official sprites from the wiki, cropped to the head: the Knight's front sprite and the Hornet mask from Silksong's dialogue ornament.
+const KNIGHT_SRC=C+'0/06/The_Knight_Front.png',HORNET_SRC=C+'c/c5/SS_Hornet_Dialogue_Top.png';
+function draw(){
+ const s=$('#sea'),w=s.clientWidth||600,h=160,n=total(),M=G.max,x0=26,x1=w-26,X=v=>x0+(x1-x0)*v/M;
+ const hx=X(Math.min(n,M)),hk=gk==='hk',ty=hk?h-38:h-64,narrow=w<560;
+ let o='';
+ if(hk){
+  o+=`<defs><linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243a"/><stop offset="1" stop-color="#06090e"/></linearGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter><radialGradient id="soul"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#dff1ff"/><stop offset="1" stop-color="#a9d9ff"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#bgG)"/>`;
+  for(let k=0;k<26;k++){const px=(k*137.5)%w,py=14+((k*53)%(h-50)),r=1+(k%3)*.6;o+=`<circle cx="${px.toFixed(1)}" cy="${py}" r="${r}" fill="#cfe8ff" opacity="${.12+(k%4)*.07}"/>`}
+  o+=`<path d="M0 ${h} L0 ${ty+6} Q ${w*.2} ${ty-2} ${w*.38} ${ty+8} T ${w*.75} ${ty+4} T ${w} ${ty+8} V ${h} Z" fill="#05080d"/>`;
+  o+=`<line x1="${x0}" x2="${x1}" y1="${ty}" y2="${ty}" stroke="#2b3b52" stroke-width="3" stroke-linecap="round"/>`;
+  o+=`<line x1="${x0}" x2="${Math.max(x0,hx)}" y1="${ty}" y2="${ty}" stroke="#a9d9ff" stroke-width="8" stroke-linecap="round" filter="url(#gl)" opacity=".7"/><line x1="${x0}" x2="${Math.max(x0,hx)}" y1="${ty}" y2="${ty}" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>`;
+ }else{
+  o+=`<defs><linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d0f16"/><stop offset="1" stop-color="#0b0405"/></linearGradient><clipPath id="cp"><rect x="0" y="0" width="${Math.max(x0,hx)}" height="${h}"/></clipPath></defs><rect width="${w}" height="${h}" fill="url(#bgG)"/>`;
+  for(let k=0;k<7;k++){const yy=18+k*14;o+=`<path d="M0 ${yy} Q ${w*.5} ${yy+18} ${w} ${yy-6}" fill="none" stroke="#d9a54e" stroke-width=".6" opacity="${.05+.03*(k%3)}"/>`}
+  const thread=`M ${x0} ${ty} Q ${w*.5} ${ty+12} ${x1} ${ty}`;
+  o+=`<path d="${thread}" fill="none" stroke="#5a2a2c" stroke-width="2"/><path d="${thread}" fill="none" stroke="#ff4652" stroke-width="3.5" stroke-linecap="round" clip-path="url(#cp)"/>`;
+ }
+ const yAt=x=>{if(hk)return ty;const t=(x-x0)/(x1-x0);return ty+12*2*t*(1-t)};
+ G.ms.forEach(([v,l,c],i)=>{const x=X(v),on=n>=v,last=i===G.ms.length-1,first=i===0&&G.ms.length>2,anc=narrow||last||first?'end':'middle',ly=narrow?18+i*16:i%2?22:38,lx=narrow?x1:last?x+8:first?x-10:x,my=yAt(x);
+  if(hk){
+   if(!narrow)o+=`<line x1="${x}" x2="${x}" y1="${ly+8}" y2="${my-13}" stroke="${c}" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/>`;
+   o+=`<g transform="translate(${x} ${my})">${on?`<circle r="13" fill="#a9d9ff" filter="url(#gl)" opacity=".8"/>`:''}<circle r="10" fill="${on?'url(#soul)':'#0c121b'}" stroke="${on?'#ffffff':c}" stroke-width="2"/>${on?'':`<path d="M-7.5 3A7.5 7.5 0 0 0 7.5 3Z" fill="${c}" opacity=".35"/>`}<ellipse cx="-3.5" cy="-4" rx="2.6" ry="1.6" transform="rotate(-30 -3.5 -4)" fill="#fff" opacity="${on?.9:.35}"/></g>`;
+  }else{
+   if(!narrow)o+=`<line x1="${x}" x2="${x}" y1="${ly+8}" y2="${my}" stroke="${c}" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/>`;
+   o+=`<g transform="translate(${x} ${my})"><line x1="0" y1="0" x2="0" y2="8" stroke="#d9a54e" stroke-width="1.4"/><path d="M-8 22 Q-8 8 0 8 Q8 8 8 22 L10 25 L-10 25Z" fill="${on?'#d9a54e':'#2a1416'}" stroke="#d9a54e" stroke-width="1.6"/><circle cx="0" cy="27.5" r="2.4" fill="#d9a54e"/></g>`;
+  }
+  o+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" fill="${c}" font-size="13" font-weight="700">${v}% · ${l}${on?' ✓':''}</text>`});
+ if(hk){const sc=.72;o+=`<defs><clipPath id="kc"><rect x="3" y="0" width="74" height="50"/><ellipse cx="43" cy="62" rx="30" ry="20"/></clipPath></defs><g transform="translate(${hx-40*sc} ${ty-80*sc}) scale(${sc})"><image href="${KNIGHT_SRC}" width="81" height="130" clip-path="url(#kc)" filter="url(#gl)" opacity=".6"/><image href="${KNIGHT_SRC}" width="81" height="130" clip-path="url(#kc)"/></g>`}
+ else{const sc=1,hy=yAt(hx);o+=`<defs><clipPath id="hc"><rect x="259" y="0" width="37" height="40"/><ellipse cx="277.5" cy="44" rx="18.5" ry="21.5"/></clipPath><filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="1.5" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity=".6"/></filter></defs><g transform="translate(${hx-277.5*sc} ${hy-64*sc}) scale(${sc})"><ellipse cx="277.5" cy="53" rx="14" ry="10" fill="#140709"/><image href="${HORNET_SRC}" width="553" height="70" clip-path="url(#hc)" filter="url(#sh)"/></g>`}
+ o+=`<text x="${x0}" y="${h-10}" fill="var(--mute)" font-size="13">0%</text><text x="${x1}" y="${h-10}" text-anchor="end" fill="var(--mute)" font-size="13">${M}%</text>`;
+ s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=o;
+}
+
+let last=null,tt;
+function toast(msg,undo){$('#tmsg').textContent=msg;last=undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
+function render(){list();stats()}
+function switchGame(k){gk=k;try{localStorage.setItem('hkss-game',k)}catch(e){}F.cat='all';F.area='all';F.q='';$('#q').value='';load();header();render()}
+
+function toggleGot(id){const it=G.items.find(i=>i.id===id),had=got.has(id),prevT=when[id];
+ if(had){got.delete(id);delete when[id]}else{got.add(id);when[id]=Date.now()}save();render();
+ toast((had?'Unmarked ':it.lure?'Caught ':'Got ')+it.name,()=>{if(had){got.add(id);when[id]=prevT}else{got.delete(id);delete when[id]}})}
+function toggleOpen(card){const id=card.dataset.id,op=!opened.has(id);op?opened.add(id):opened.delete(id);card.classList.toggle('open',op);card.setAttribute('aria-expanded',op)}
+$('#list').addEventListener('click',e=>{
+ const ar=e.target.closest('.area');if(ar){setArea(ar.dataset.area);return}
+ const clr=e.target.closest('.clrArea');if(clr){setArea('all');return}
+ const box=e.target.closest('.box');if(box){toggleGot(box.closest('.fish').dataset.id);return}
+ const mb=e.target.closest('.mapbtn');if(mb){openLb(mb.dataset.full,mb.dataset.name);return}
+ const card=e.target.closest('.fish');if(card)toggleOpen(card);
+});
+$('#list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('fish')){e.preventDefault();toggleOpen(e.target)}});
+let lbFrom=null;
+function openLb(src,name){lbFrom=document.activeElement;const lb=$('#lb'),im=$('#lbImg');lb.classList.add('on','loading');im.onload=()=>lb.classList.remove('loading');im.onerror=()=>{lb.classList.remove('loading');$('#lbCap').textContent=name+' — map could not load'};im.src=src;im.alt='Map location of '+name;$('#lbCap').textContent=name;lb.hidden=false;$('#lbX').focus()}
+function closeLb(){const lb=$('#lb');lb.classList.remove('on');lb.hidden=true;$('#lbImg').removeAttribute('src');if(lbFrom)lbFrom.focus()}
+$('#lb').addEventListener('click',e=>{if(e.target.id!=='lbImg')closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden)closeLb()});
+$('#undo').addEventListener('click',()=>{if(last){last();last=null;save();render()}$('#toast').classList.remove('on')});
+$('#q').addEventListener('input',e=>{F.q=e.target.value;list()});
+$('#catF').addEventListener('change',e=>{F.cat=e.target.value;render()});
+$('#areaF').addEventListener('change',e=>setArea(e.target.value));
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;F.cat=F.cat===b.dataset.k?'all':b.dataset.k;$('#catF').value=F.cat;render();$('#list').scrollIntoView({behavior:'smooth'})});
+$('#stF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.st=b.dataset.v;$('#stF').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+$('#viewF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;try{localStorage.setItem('hkss-view',view)}catch(x){}$('#viewF').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+document.querySelector('.games').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.g!==gk)switchGame(b.dataset.g)});
+let arm=false,at;
+$('#reset').addEventListener('click',e=>{
+ const b=e.currentTarget;
+ if(!arm){arm=true;b.textContent='Tap again to clear this game';b.classList.add('warn');at=setTimeout(()=>{arm=false;b.textContent='Reset';b.classList.remove('warn')},4000);return}
+ clearTimeout(at);arm=false;b.textContent='Reset';b.classList.remove('warn');
+ const prev=[...got],prevW={...when};got.clear();when={};save();render();toast('Cleared all marks',()=>{got=new Set(prev);when=prevW});
+});
+new ResizeObserver(draw).observe($('#sea'));
+load();header();render();
+}
+</script>
+</body>
+</html>
