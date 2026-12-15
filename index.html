@@ -81,9 +81,14 @@ select{min-height:44px;font-size:16px;background:var(--card);border:1px solid va
 #spoil{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);flex:none}
 /* Below wide desktops the spoiler switch shrinks to its icon so the filters fit on one row. */
 @media(max-width:1279px){#spoil{width:44px;padding:0}#spoil .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
-@media(max-width:1000px){.bar select{flex:1 1 auto}}
+/* Fixed widths, so the bar keeps its size whatever the lists hold (the area list grows with spoiler-free off). */
+/* The two lists stay together, so a wrap never leaves one alone on a row. */
+.lists{display:flex;gap:10px}
+.bar select{text-overflow:ellipsis}
+@media(min-width:1001px){.bar select{width:170px}#q{flex-basis:120px}}
+@media(max-width:1000px){.lists{flex:1 1 300px}.bar select{flex:1 1 0}}
 /* Phones: search and the spoiler switch on top, then the two toggles, then the two lists. */
-@media(max-width:760px){.bar{padding-block:8px}.bar .wrap{gap:8px}#q{order:-2;flex:1 1 calc(100% - 52px)}#spoil{order:-1}.bar .seg{flex:1 1 auto}.bar .seg button{flex:1;padding:0 8px;white-space:nowrap;font-size:14px}.bar select{flex:1 1 40%}}
+@media(max-width:760px){.bar{padding-block:8px}.bar .wrap{gap:8px}#q{order:-2;flex:1 1 calc(100% - 52px)}#spoil{order:-1}.bar .seg{flex:1 1 auto}.bar .seg button{flex:1;padding:0 8px;white-space:nowrap;font-size:14px}.lists{flex-basis:100%;gap:8px}}
 #spoil svg{width:18px;height:18px;flex:none}
 #spoil[aria-pressed=true]{border-color:var(--glow);color:var(--ink);background:color-mix(in srgb,var(--glow) 14%,transparent)}
 
@@ -186,8 +191,7 @@ body[data-game=ss] .box{border-radius:50% 50% 46% 46%/58% 58% 42% 42%}
   <div class="seg" id="stF" role="group" aria-label="Status">
    <button data-v="all" aria-pressed="true">All</button><button data-v="todo">To get</button><button data-v="done">Got</button>
   </div>
-  <select id="catF" aria-label="Category"></select>
-  <select id="areaF" aria-label="Area"></select>
+  <div class="lists"><select id="catF" aria-label="Category"></select><select id="areaF" aria-label="Area"></select></div>
   <button class="ghost" id="spoil" aria-pressed="true"></button>
  </div>
 </nav>
