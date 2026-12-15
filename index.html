@@ -848,7 +848,7 @@ function render(){fillAreas();list();stats()}
 function switchGame(k){gk=k;try{localStorage.setItem('hkss-game',k)}catch(e){}F.cat='all';F.area='all';F.q='';$('#q').value='';load();header();render()}
 
 function toggleGot(id){const it=G.items.find(i=>i.id===id),had=got.has(id),prevT=when[id];
- if(had){got.delete(id);delete when[id]}else{got.add(id);when[id]=Date.now()}save();render();
+ if(had){got.delete(id);delete when[id]}else{got.add(id);when[id]=Date.now();opened.delete(id)}save();render();
  toast((had?'Unmarked ':it.lure?'Caught ':'Got ')+it.name,()=>{if(had){got.add(id);when[id]=prevT}else{got.delete(id);delete when[id]}})}
 // full: reveal the whole item; otherwise only its description (name, picture and area stay hidden).
 function reveal(el,full=true){const it=G.items.find(i=>i.id===el.dataset.id),k=gk+':'+it.id;(full?revealed:descShown).add(k);const w=el.closest('.it');w.outerHTML=card(it,view==='route');if(full)fillAreas();const n=$('#list').querySelector(`.fish[data-id="${it.id}"]`);if(n)(full?n:n.querySelector('.rv')||n).focus()}
